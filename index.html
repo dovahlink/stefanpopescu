@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ștefan Popescu — Pictură contemporană</title>
-<meta name="description" content="Ștefan Popescu — pictor autodidact. Colecțiile ALBASTRU și CONCREȚIUNE: lucrări figurative în tehnică mixtă, despre fragilitate, tensiune și urmele timpului.">
+<meta name="description" content="Ștefan Popescu — pictor autodidact. Lucrări figurative în tehnică mixtă, despre fragilitate, tensiune și urmele timpului.">
 <meta property="og:title" content="Ștefan Popescu — Pictură contemporană">
 <meta property="og:description" content="Pictură despre fragilitate, tensiune și felul în care omul încearcă să rămână întreg atunci când viața îl fisurează.">
 <meta property="og:type" content="website">
@@ -230,7 +230,7 @@
 
 <!-- HERO -->
 <div class="hero" id="top">
-  <div class="hero-bg" style="background-image:url('img/work7-full.jpg')"></div>
+  <div class="hero-bg" style="background-image:url('img/hero-picioare-full.jpg')"></div>
   <div class="wrap hero-inner">
     <span class="eyebrow" data-en="Contemporary Painting &middot; Mixed Media">Pictură contemporană &middot; Tehnică mixtă</span>
     <h1>Ștefan Popescu<span data-en="fragility, tension, and the marks of time">fragilitate, tensiune și urmele timpului</span></h1>
@@ -249,27 +249,10 @@
     <div class="sec-head">
       <span class="eyebrow" data-en="Works">Lucrări</span>
       <h2 data-en="Gallery">Galeria</h2>
-      <p data-en="Two collections, two paths through the same matter. Click on a piece to see it in detail.">Două colecții, două drumuri prin aceeași materie. Apasă pe o lucrare pentru a o vedea în detaliu.</p>
+      <p data-en="Works in chronological order, the newest first. Click on a piece to see it in detail.">Lucrări în ordine cronologică, cea mai nouă prima. Apasă pe o lucrare pentru a o vedea în detaliu.</p>
     </div>
 
-    <div class="collection" id="collection-albastru">
-      <div class="coll-head">
-        <span class="eyebrow" data-en="Collection">Colecția</span>
-        <h3 data-en="BLUE">ALBASTRU</h3>
-        <p data-en="Bodies that sink, crystallize, or rise from their own depths — a journey about fragility and the way we choose to stay whole.">Corpuri care se scufundă, se cristalizează sau se ridică din propria adâncime — un drum despre fragilitate și despre felul în care alegem să rămânem întregi.</p>
-      </div>
-      <div class="gallery" id="galleryAlbastru"></div>
-    </div>
-
-    <div class="collection" id="collection-concretiune">
-      <div class="coll-divider"><i></i><span class="eyebrow" style="margin:0" data-en="New collection">Colecție nouă</span><i></i></div>
-      <div class="coll-head">
-        <span class="eyebrow" data-en="Collection">Colecția</span>
-        <h3 data-en="CONCRETION">CONCREȚIUNE</h3>
-        <p data-en="If in BLUE the body turned into stone, here stone becomes real matter — it gathers, layer by layer, or breaks away and falls, straight onto the surface, in relief. Works built in bas-relief, with mineral paste and marble dust.">Dacă în ALBASTRU corpul se transforma în piatră, aici piatra devine materie reală — se adună, strat cu strat, sau se desprinde și cade, direct pe suprafață, în relief. Lucrări construite în basorelief, cu pastă minerală și praf de marmură.</p>
-      </div>
-      <div class="gallery" id="galleryConcretiune"></div>
-    </div>
+    <div class="gallery" id="gallery"></div>
   </div>
 </section>
 
@@ -327,7 +310,7 @@
   <div class="wrap">
     <div class="brand" style="letter-spacing:.18em">ȘTEFAN POPESCU</div>
     <p>&copy; <span id="yr"></span> Ștefan Popescu. <span data-en="All works are protected by copyright.">Toate lucrările sunt protejate prin drepturi de autor.</span></p>
-    <p style="margin-top:6px;opacity:.7" data-en="Contemporary painting &middot; The BLUE and CONCRETION collections">Pictură contemporană &middot; Colecțiile ALBASTRU și CONCREȚIUNE</p>
+    <p style="margin-top:6px;opacity:.7" data-en="Contemporary painting &middot; mixed media">Pictură contemporană &middot; tehnică mixtă</p>
   </div>
 </footer>
 
@@ -358,62 +341,78 @@
 </div>
 
 <script>
-/* ====== COLECȚII ȘI LUCRĂRI (editabile) ====== */
+/* ====== LUCRĂRI (editabile) — ordine cronologică, cea mai nouă prima ====== */
 const works = [
-  { collection:"ALBASTRU",
-    full:"img/work1-full.jpg", thumb:"img/work1-full-thumb.jpg",
-    details:["work1-detail","tex-silver"],
-    title:"ALBASTRU I — Începutul", title_en:"BLUE I — The Beginning",
-    subtitle:"„Between Words”", subtitle_en:"“Between Words”", year:"2026", status:"Disponibilă",
-    medium:"Acrilic și pastă structurală pe MDF", medium_en:"Acrylic and structural paste on MDF",
+  { full:"img/work-tacerii-full.jpg", thumb:"img/work-tacerii-full-thumb.jpg",
+    title:"Greutatea Tăcerii", title_en:"The Weight of Silence",
+    year:"2026", status:"Disponibilă",
+    medium:"Acrilic pe MDF, cu intervenție de basorelief realizată din pastă minerală cu praf de marmură", medium_en:"Acrylic on MDF, with bas-relief intervention in mineral paste and marble dust",
+    size:"70 × 100 cm", price:"La cerere",
+    desc:"Lucrarea explorează tensiunea dintre fragilitate și rezistență, dintre povara existenței și retragerea în sine. Tăcerea capătă consistența unei materii, devenind o greutate interioară care comprimă corpul și îi modifică limitele. Între abandon și supraviețuire, ființa rămâne suspendată într-o confruntare tăcută cu propria condiție.",
+    desc_en:"The piece explores the tension between fragility and resistance, between the burden of existence and withdrawal into oneself. Silence takes on the consistency of matter, becoming an inner weight that compresses the body and reshapes its limits. Between surrender and survival, the being remains suspended in a silent confrontation with its own condition." },
+
+  { full:"img/hero-picioare-full.jpg", thumb:"img/hero-picioare-full-thumb.jpg",
+    title:"Suspendare", title_en:"Suspension",
+    year:"2026", status:"Disponibilă",
+    medium:"Acrilic pe MDF, cu intervenție de basorelief realizată din pastă minerală cu praf de marmură", medium_en:"Acrylic on MDF, with bas-relief intervention in mineral paste and marble dust",
+    size:"70 × 100 cm", price:"La cerere",
+    desc:"Lucrarea explorează fragilitatea echilibrului dintre existență și dispariție. Suspendarea devine o stare a ființei, un interval instabil în care nimic nu este definitiv pierdut, dar nici pe deplin recuperat. Între rezistență și abandon, materia și viața împart aceeași incertitudine.",
+    desc_en:"The piece explores the fragile balance between existence and disappearance. Suspension becomes a state of being, an unstable interval in which nothing is definitively lost, yet nothing is fully recovered either. Between resistance and surrender, matter and life share the same uncertainty." },
+
+  { full:"img/work-presiune-full.jpg", thumb:"img/work-presiune-full-thumb.jpg",
+    title:"Presiune Negativă", title_en:"Negative Pressure",
+    subtitle:"Autoportret despre timp și identitate", subtitle_en:"A self-portrait about time and identity",
+    year:"2026", status:"Disponibilă",
+    medium:"Tehnică mixtă: acrilice, pastă de modelaj și lac acrilic pe MDF", medium_en:"Mixed media: acrylics, modeling paste, and acrylic varnish on MDF",
+    size:"70 × 100 cm", price:"La cerere",
+    desc:"Timpul exercită asupra corpului o presiune tăcută și continuă, deformându-i materia și modificându-i limitele. Corpul se transformă, în timp ce chipul păstrează conștiința propriei identități. O reflecție asupra decalajului dintre permanența sinelui și transformarea inevitabilă a materiei.",
+    desc_en:"Time exerts on the body a silent, continuous pressure, deforming its matter and reshaping its limits. The body transforms, while the face keeps the awareness of its own identity. A reflection on the gap between the permanence of the self and the inevitable transformation of matter." },
+
+  { full:"img/work-hungup-full.jpg", thumb:"img/work-hungup-full-thumb.jpg",
+    title:"Hung Up", title_en:"Hung Up",
+    year:"2026", status:"Disponibilă",
+    medium:"Tehnică mixtă: culori acrilice, pastă de modelaj și lac acrilic pe MDF", medium_en:"Mixed media: acrylic colors, modeling paste, and acrylic varnish on MDF",
+    size:"70 × 100 cm", price:"La cerere",
+    desc:"Autoportret simbolic despre vulnerabilitate și rezistență. Un corp redus la un înveliș gol, suspendat ca un veșmânt, în timp ce chipul rămâne viu și lucid. O imagine despre fragilitatea existenței și tensiunea dintre materie și identitate. E despre momentul acela în care omul încă e viu, dar nu se zbate, atârnă resemnat — încă privește, încă are piele, încă are demnitate — dar lumea deja l-a tratat ca pe un lucru.",
+    desc_en:"A symbolic self-portrait about vulnerability and resistance. A body reduced to an empty shell, hung like a garment, while the face stays alive and lucid. An image about the fragility of existence and the tension between matter and identity. It's about that moment when a person is still alive but no longer struggles, hanging there resigned — still watching, still has skin, still has dignity — but the world has already started treating them as a thing." },
+
+  { full:"img/work-punctfix-full.jpg", thumb:"img/work-punctfix-full-thumb.jpg",
+    title:"Punct Fix", title_en:"Fixed Point",
+    year:"2026", status:"Disponibilă",
+    medium:"Tehnică mixtă: culori acrilice, pastă de modelaj, lac acrilic și cui metalic pe MDF", medium_en:"Mixed media: acrylic colors, modeling paste, acrylic varnish, and metal nail on MDF",
+    size:"70 × 100 cm", price:"La cerere",
+    desc:"Autoportret simbolic despre vulnerabilitatea umană, în care corpul devine locul confruntării dintre suferință, rezistență și propria identitate. Inițial construisem mental compoziția cu un personaj feminin, dar m-am gândit ca pot fi suspectat ca fiind o „bestie misogină”.. așa că m-am „sacrificat”.. Probabil va mai fi în lucru o vreme, până îi voi găsi varianta cea mai rafinată.",
+    desc_en:"A symbolic self-portrait about human vulnerability, in which the body becomes the site of confrontation between suffering, resistance, and one's own identity. I had originally pictured the composition with a female figure, but I thought I might be suspected of being a “misogynistic beast”… so I “sacrificed myself” instead. It'll probably stay a work in progress for a while, until I find its most refined version." },
+
+  { collection:"CONCREȚIUNE",
+    full:"img/work10-full.jpg", thumb:"img/work10-full-thumb.jpg",
+    details:["work10-detail1","work10-detail2"],
+    title:"CONCREȚIUNE II — Restituire", title_en:"CONCRETION II — Restitution",
+    subtitle:"„Ce dai înapoi nu te mai apasă”", subtitle_en:"“What You Give Back No Longer Weighs on You”", year:"2026", status:"Disponibilă",
+    medium:"Acrilic și impasto pe MDF, cu intervenție de basorelief din pastă minerală și foiță de aur", medium_en:"Acrylic and impasto on MDF, with bas-relief intervention in mineral paste and gold leaf",
     size:"100 × 70 cm", price:"La cerere",
-    desc:"Am început această serie într-o seară în care nu puteam să pictez nimic frumos. Atunci mi-am spus: nu mai pictez frumos, pictez adevărat. Lucrarea a pornit de la un gest — un trup adunat în sine, cu brațele strânse în jurul lui, așa cum stai atunci când vrei să te aperi de propriile gânduri. Am construit fundalul din pastă de structurare aplicată cu șpaclul, în straturi groase, haotice, apoi am lucrat cu glasiuri subțiri de acrilic: albastru de Prusia, turcoaz, indigo și umbră naturală. Am vrut ca trupul să aibă ceva mineral, aproape de piatră; doar mâinile și tălpile ard, în sienna arsă și roșu englez — acolo unde viața rămâne. Pentru mine, albastrul acesta nu este nici cer, nici mare. Este o stare.",
-    desc_en:"I started this series on an evening when I couldn't paint anything beautiful. That's when I told myself: stop painting beautiful, paint true. The piece began with a gesture — a body drawn into itself, arms wrapped tightly around it, the way you sit when you want to shield yourself from your own thoughts. I built the background from structural paste applied with a palette knife, in thick, chaotic layers, then worked over it with thin acrylic glazes: Prussian blue, turquoise, indigo, and raw umber. I wanted the body to feel mineral, almost stone; only the hands and feet burn, in burnt sienna and English red — where life still remains. For me, this blue is neither sky nor sea. It's a state of being." },
-  { collection:"ALBASTRU",
-    full:"img/work2-full.jpg", thumb:"img/work2-full-thumb.jpg",
-    details:["work2-detail","tex-gold-2"],
-    title:"ALBASTRU II — Limita", title_en:"BLUE II — The Limit",
-    subtitle:"„The Distance Between Us”", subtitle_en:"“The Distance Between Us”", year:"2026", status:"Disponibilă",
-    medium:"Acrilic, pastă structurală și pigment auriu pe MDF", medium_en:"Acrylic, structural paste, and gold pigment on MDF",
+    desc:"De data asta am pictat gestul opus firului care ține. Femeia stă cu spatele, capul întors peste umăr, privind în jos, iar mâna care atârnă nu mai strânge nimic — lasă să cadă, unul câte unul, fragmente mici de piatră cu vene de aur construite în basorelief. Sus, pe ceafă și de-a lungul șirei spinării, același aur curge ca o crăpătură fină, dar aici nu se mai adună — se desprinde, cade, se împrăștie pe podea, dincolo de corp. Am vrut o pictură despre eliberare: nu poți construi ceva nou cât timp ții strâns fiecare bucată din ce te-a rănit. Restituire e despre mâna care, în sfârșit, se deschide și dă înapoi lumii ce nu-i mai aparține.",
+    desc_en:"This time I painted the opposite gesture to the thread that holds. The woman stands with her back to us, head turned over her shoulder, looking down, and the hand hanging at her side no longer grips anything — it lets fall, one by one, small fragments of stone with veins of gold built in bas-relief. Above, at the nape of the neck and along the spine, the same gold flows like a fine crack, but here it no longer gathers — it breaks away, falls, scatters across the floor, beyond the body. I wanted a painting about release: you can't build something new while you're still holding tightly to every piece of what hurt you. Restituire is about the hand that, finally, opens and gives back to the world what no longer belongs to it." },
+
+  { collection:"CONCREȚIUNE",
+    full:"img/work9-full.jpg", thumb:"img/work9-full-thumb.jpg",
+    details:["work9-detail1","work9-detail2","work9-detail3"],
+    title:"CONCREȚIUNE I — Sutura", title_en:"CONCRETION I — The Suture",
+    subtitle:"„Prima lucrare din Concrețiune”", subtitle_en:"“The First Work in Concretion”", year:"2026", status:"Disponibilă",
+    medium:"Acrilic pe MDF, cu intervenție de basorelief din pastă minerală cu praf de marmură", medium_en:"Acrylic on MDF, with bas-relief intervention in mineral paste and marble dust",
     size:"100 × 70 cm", price:"La cerere",
-    desc:"Am vrut să pictez momentul în care spui „stop”. Femeia nu mai privește în lateral și nu mai evită — se uită direct în tine; ochii sunt ancora tabloului. Iar mâinile sunt totul aici: enorme, aduse în prim-plan, cu palmele spre privitor. Este gestul universal de barieră — nu te apropia mai mult — dar, în același timp, este un gest de expunere totală: îți arăt exact ceea ce încerc să opresc. Restul corpului rămâne în griuri de acrilic, aproape de piatră, iar contrastul e voit, între corpul care îngheață și mâinile care ard. Este vulnerabilitatea care devine putere.",
-    desc_en:"I wanted to paint the moment you say “stop.” The woman no longer looks away or avoids you — she looks straight at you; the eyes are the anchor of the painting. And the hands are everything here: enormous, brought to the foreground, palms turned toward the viewer. It's the universal gesture of a barrier — come no closer — but at the same time, it's a gesture of total exposure: I'm showing you exactly what I'm trying to stop. The rest of the body stays in acrylic greys, close to stone, and the contrast is deliberate, between the body that freezes and the hands that burn. It's vulnerability turning into power." },
+    desc:"De data asta n-am mai pictat piatra — am construit-o. Am ridicat pasta minerală cu praf de marmură direct pe suprafață, în relief real, până când umărul și-a căpătat greutatea adevărată a materiei, nu doar aparența ei. Am prins figura din profil, cu privirea coborâtă spre propriul umăr, iar mâna urcă din spate și se strânge peste claviculă — intr-un un gest de auto-liniștire. Chiar lângă degete pornește sutura de aur: nu pe piept, ci pe spate, coborând de la baza gâtului peste umăr și omoplat, mai departe spre braț, ca o a doua coloană care ține trupul laolaltă din exterior. Nu e o venă care traversează carnea, ci o cusătură cu grosime reală, care leagă ceva strâns din mai multe bucăți. Sutura deschide o serie nouă — Concrețiune — în care nu mai urmăresc corpul care se preface în piatră, ci piatra care s-a adunat, strat cu strat, exact în jurul unei răni, până a devenit ea însăși o formă de vindecare.",
+    desc_en:"This time I didn't paint the stone — I built it. I raised the mineral paste with marble dust straight onto the surface, in real relief, until the shoulder gained the true weight of matter, not just its appearance. I caught the figure in profile, gaze lowered toward her own shoulder, the hand rising from behind to close over the collarbone — a gesture of self-soothing. Right beside the fingers, the gold suture begins: not on the chest, but on the back, running down from the base of the neck over the shoulder and shoulder blade, further toward the arm, like a second spine holding the body together from the outside. It isn't a vein crossing the flesh, but a stitch with real thickness, binding several pieces tightly together. Sutura opens a new series — Concretion — in which I no longer follow the body turning into stone, but the stone that has gathered, layer by layer, exactly around a wound, until it became, itself, a form of healing." },
+
   { collection:"ALBASTRU",
-    full:"img/work4-full.jpg", thumb:"img/work4-full-thumb.jpg",
-    details:["work4-detail","tex-green"],
-    title:"ALBASTRU III — Absența", title_en:"BLUE III — Absence",
-    subtitle:"„The Imprint of Absence”", subtitle_en:"“The Imprint of Absence”", year:"2026", status:"Disponibilă",
-    medium:"Acrilic, pastă structurală și pigment auriu pe MDF", medium_en:"Acrylic, structural paste, and gold pigment on MDF",
-    size:"100 × 70 cm", price:"La cerere",
-    desc:"Un scaun vechi, o haină aruncată peste el, o pereche de pantofi dedesubt — obiecte banale, pe care le-am pictat ca și cum ar fi relicve. Figura se retrage în fundal, aproape invizibilă, o prezență care se stinge în perete. Singurul lucru care rămâne viu, ancorat în realitate, este din nou mâna, cu venele și încheieturile ei, sprijinită pe spătarul scaunului. Aici am inversat procesul obișnuit: am îngropat figura într-un fundal gros de aproape un centimetru, am întins acrilic diluat și l-am șters imediat cu o cârpă — un fel de frottage invers, în care imaginea rămâne doar în adânciturile pastei. Este o pictură despre eliberarea care vine după ce ai avut curajul să faci liniște.",
-    desc_en:"An old chair, a coat thrown over it, a pair of shoes underneath — ordinary objects that I painted as if they were relics. The figure withdraws into the background, almost invisible, a presence fading into the wall. The only thing that stays alive, anchored in reality, is once again the hand, with its veins and joints, resting on the back of the chair. Here I reversed the usual process: I buried the figure in a background nearly a centimeter thick, spread diluted acrylic over it and wiped it off immediately with a cloth — a kind of reverse frottage, where the image survives only in the paste's grooves. It's a painting about the release that comes after you've had the courage to fall silent." },
-  { collection:"ALBASTRU",
-    full:"img/work3-full.jpg", thumb:"img/work3-full-thumb.jpg",
-    details:["work3-detail","tex-gold-1","tex-foot"],
-    title:"ALBASTRU IV — Coloana", title_en:"BLUE IV — The Spine",
-    subtitle:"„Fault Line”", subtitle_en:"“Fault Line”", year:"2026", status:"Disponibilă",
-    medium:"Acrilic, pastă structurală și pigment auriu în relief pe MDF", medium_en:"Acrylic, structural paste, and gold pigment in relief on MDF",
-    size:"100 × 70 cm", price:"La cerere",
-    desc:"Un bărbat văzut din spate, desculț, în pantaloni albi, cu spatele descoperit. De-a lungul șirei spinării urcă o creastă de aur, în relief. Pare o fisură sau o rană care se deschide spre interior — este opusul. El nu se mai ține cu mâinile: se ține cu coloana pe care și-a construit-o singur. Am modelat aurul cu șpaclul, în pastă groasă și densă, construind peste suprafață ca să nască umbră și adâncime. Nu te mai repari ca să fii la fel ca înainte. Te repari ca să fii mai înalt, mai vizibil, mai solid.",
-    desc_en:"A man seen from behind, barefoot, in white trousers, his back bare. Along his spine rises a ridge of gold, in relief. It looks like a crack or a wound opening inward — it's the opposite. He no longer holds himself together with his hands: he holds himself up with the spine he built for himself. I shaped the gold with a palette knife, in thick, dense paste, building up the surface to create shadow and depth. You don't repair yourself to be the same as before. You repair yourself to be taller, more visible, more solid." },
-  { collection:"ALBASTRU",
-    full:"img/work5-full.jpg", thumb:"img/work5-full-thumb.jpg",
-    details:["work5-detail1","work5-detail2"],
-    title:"ALBASTRU V — Firul", title_en:"BLUE V — The Thread",
-    subtitle:"„Seria Petrificare”", subtitle_en:"“The Petrification Series”", year:"2026", status:"Disponibilă",
-    medium:"Acrilic impasto pe MDF", medium_en:"Acrylic impasto on MDF",
-    size:"100 × 70 cm", price:"La cerere",
-    desc:"Un bărbat stă așezat, cu picioarele strânse sub el, iar corpul i s-a făcut piatră — alb-cenușiu, mat, mineralizat până la umeri. Doar mâinile mai sunt vii: roz, calde, singurele care mai au sânge în ele. Încheieturile îi sunt legate cu un fir de aur, iar același fir urcă, subțire, până în palma ridicată spre lumina care intră din dreapta sus. Privind, nu știi dacă mâna oferă firul sau dacă firul o trage în sus — dacă e ofrandă sau captivitate. Asta e tot ce am vrut să pictez. Aurul aici nu e podoabă și nu vindecă nimic frumos, așa cum se folosește de obicei kintsugi; e ceea ce leagă și ceea ce trage, agentul, nu decorul. Am ținut restul corpului în cenușiu tocmai ca firul să nu aibă unde să se ascundă: într-un tablou plin de culoare ar fi fost un accent, aici e singura decizie. Face parte dintr-o serie despre petrificare — figuri prinse între viu și mineral, surprinse în clipa de dinaintea împietririi, când o parte din ele încă refuză. Aici, partea care refuză sunt mâinile: cât timp firul e cald, transformarea nu e completă.",
-    desc_en:"A man sits with his legs drawn beneath him, his body turned to stone — grey-white, matte, mineralized up to the shoulders. Only the hands are still alive: pink, warm, the only parts that still have blood in them. His wrists are bound with a gold thread, and the same thread rises, thin, into the palm lifted toward the light entering from the upper right. Looking at it, you can't tell whether the hand is offering the thread or whether the thread is pulling it upward — whether it's an offering or a captivity. That's all I wanted to paint. The gold here is not ornament, and it doesn't heal anything beautifully, the way kintsugi is usually used; it's what binds and what pulls, the agent, not the decoration. I kept the rest of the body in grey precisely so the thread would have nowhere to hide: in a painting full of color it would have been an accent, here it's the only decision. It belongs to a series about petrification — figures caught between the living and the mineral, captured in the instant before turning to stone, when part of them still resists. Here, the part that resists is the hands: as long as the thread is warm, the transformation isn't complete." },
-  { collection:"ALBASTRU",
-    full:"img/work6-full.jpg", thumb:"img/work6-full-thumb.jpg",
-    details:["work6-detail1","work6-detail2"],
-    title:"ALBASTRU VI — Apnee", title_en:"BLUE VI — Apnea",
-    subtitle:"„Ultimul strop de energie”", subtitle_en:"“The Last Drop of Energy”", year:"2026", status:"Disponibilă",
+    full:"img/work8-full.jpg", thumb:"img/work8-full-thumb.jpg",
+    details:["work8-detail1","work8-detail2","work8-detail3"],
+    title:"ALBASTRU VIII — Pragul", title_en:"BLUE VIII — The Threshold",
+    subtitle:"„Nici piatră, nici carne”", subtitle_en:"“Neither Stone Nor Flesh”", year:"2026", status:"Disponibilă",
     medium:"Acrilic și impasto pe MDF", medium_en:"Acrylic and impasto on MDF",
     size:"100 × 70 cm", price:"La cerere",
-    desc:"O figură plutește într-un vortex de albastru închis, cu glezna încă legată de adânc printr-un lanț ruginit. Tot restul corpului i se arcuiește în sus, spre lumină, iar o dâră subțire de bule urcă înaintea ei — ultimul suflu transformat în rugăciune. Am vrut să pictez acel moment în care te simți ancorat, fără aer, și alegi să-ți folosești ultimul strop de energie ca să arăți încotro vrei să mergi. Am lucrat totul în cuțit, cu impasto puternic, ca apa să capete greutate fizică — straturile groase, aproape sculpturale, o fac să se simtă densă, grea, în timp ce lumina centrală sparge textura. E o pictură pe care trebuie s-o vezi de aproape ca să-i simți adâncimea.",
-    desc_en:"A figure floats in a vortex of dark blue, one ankle still bound to the depths by a rusted chain. The rest of the body arches upward, toward the light, while a thin trail of bubbles rises ahead of it — the last breath turned into a prayer. I wanted to paint that moment when you feel anchored, out of air, and you choose to spend your last drop of energy showing which way you want to go. I worked everything with the palette knife, in heavy impasto, so the water would gain physical weight — the thick, almost sculptural layers make it feel dense and heavy, while the central light breaks through the texture. It's a painting you have to see up close to feel its depth." },
+    desc:"Aici am împărțit corpul exact pe mijloc: o jumătate s-a făcut piatră, crăpată, aproape sticloasă; cealaltă a rămas carne caldă. Un singur trup prins în pragul dintre ele. Mâinile — una de piatră, una vie — se odihnesc fiecare pe umărul care-i seamănă, ca și cum s-ar ține pe sine din ambele părți deodată, fără să știe pe care s-o creadă mai adevărată. Exact acolo unde se întâlnesc cele două jumătăți, pe șira spinării, am tras un fir subțire de aur, singurul lucru care le ține împreună fără să le amestece. Pragul nu e despre a alege între a rămâne piatră sau a rămâne carne. E despre tot ce se întâmplă cât timp nu alegi niciuna.",
+    desc_en:"Here I split the body exactly down the middle: one half turned to stone, cracked, almost glassy; the other stayed warm flesh. A single body caught on the threshold between them. The hands — one of stone, one alive — each rest on the shoulder that matches them, as if holding on to itself from both sides at once, not knowing which one to believe is truer. Exactly where the two halves meet, along the spine, I drew a thin thread of gold, the only thing holding them together without blending them. The Threshold isn't about choosing to stay stone or to stay flesh. It's about everything that happens while you choose neither." },
 
   { collection:"ALBASTRU",
     full:"img/work7-full.jpg", thumb:"img/work7-full-thumb.jpg",
@@ -426,38 +425,55 @@ const works = [
     desc_en:"This time I wasn't interested in sinking, but in what comes after it. The head is tilted back, in light falling from one side, and from chest to sole a single vein of gold runs down — thin, continuous, like a crack showing the way out for everything that lay buried inside. The body is grey, almost mineral, but the gold line runs through it whole, in a single unbroken movement. I built the background in deep layers of blue and dark green, like water or stone from which the figure breaks free. Emergence is about the moment when the wound becomes a way out — the only place you can leave from is exactly where you were broken." },
 
   { collection:"ALBASTRU",
-    full:"img/work8-full.jpg", thumb:"img/work8-full-thumb.jpg",
-    details:["work8-detail1","work8-detail2","work8-detail3"],
-    title:"ALBASTRU VIII — Pragul", title_en:"BLUE VIII — The Threshold",
-    subtitle:"„Nici piatră, nici carne”", subtitle_en:"“Neither Stone Nor Flesh”", year:"2026", status:"Disponibilă",
+    full:"img/work6-full.jpg", thumb:"img/work6-full-thumb.jpg",
+    details:["work6-detail1","work6-detail2"],
+    title:"ALBASTRU VI — Apnee", title_en:"BLUE VI — Apnea",
+    subtitle:"„Ultimul strop de energie”", subtitle_en:"“The Last Drop of Energy”", year:"2026", status:"Disponibilă",
     medium:"Acrilic și impasto pe MDF", medium_en:"Acrylic and impasto on MDF",
     size:"100 × 70 cm", price:"La cerere",
-    desc:"Aici am împărțit corpul exact pe mijloc: o jumătate s-a făcut piatră, crăpată, aproape sticloasă; cealaltă a rămas carne caldă. Un singur trup prins în pragul dintre ele. Mâinile — una de piatră, una vie — se odihnesc fiecare pe umărul care-i seamănă, ca și cum s-ar ține pe sine din ambele părți deodată, fără să știe pe care s-o creadă mai adevărată. Exact acolo unde se întâlnesc cele două jumătăți, pe șira spinării, am tras un fir subțire de aur, singurul lucru care le ține împreună fără să le amestece. Pragul nu e despre a alege între a rămâne piatră sau a rămâne carne. E despre tot ce se întâmplă cât timp nu alegi niciuna.",
-    desc_en:"Here I split the body exactly down the middle: one half turned to stone, cracked, almost glassy; the other stayed warm flesh. A single body caught on the threshold between them. The hands — one of stone, one alive — each rest on the shoulder that matches them, as if holding on to itself from both sides at once, not knowing which one to believe is truer. Exactly where the two halves meet, along the spine, I drew a thin thread of gold, the only thing holding them together without blending them. The Threshold isn't about choosing to stay stone or to stay flesh. It's about everything that happens while you choose neither." },
-];
+    desc:"O figură plutește într-un vortex de albastru închis, cu glezna încă legată de adânc printr-un lanț ruginit. Tot restul corpului i se arcuiește în sus, spre lumină, iar o dâră subțire de bule urcă înaintea ei — ultimul suflu transformat în rugăciune. Am vrut să pictez acel moment în care te simți ancorat, fără aer, și alegi să-ți folosești ultimul strop de energie ca să arăți încotro vrei să mergi. Am lucrat totul în cuțit, cu impasto puternic, ca apa să capete greutate fizică — straturile groase, aproape sculpturale, o fac să se simtă densă, grea, în timp ce lumina centrală sparge textura. E o pictură pe care trebuie s-o vezi de aproape ca să-i simți adâncimea.",
+    desc_en:"A figure floats in a vortex of dark blue, one ankle still bound to the depths by a rusted chain. The rest of the body arches upward, toward the light, while a thin trail of bubbles rises ahead of it — the last breath turned into a prayer. I wanted to paint that moment when you feel anchored, out of air, and you choose to spend your last drop of energy showing which way you want to go. I worked everything with the palette knife, in heavy impasto, so the water would gain physical weight — the thick, almost sculptural layers make it feel dense and heavy, while the central light breaks through the texture. It's a painting you have to see up close to feel its depth." },
 
-const works2 = [
-  { collection:"CONCREȚIUNE",
-    full:"img/work9-full.jpg", thumb:"img/work9-full-thumb.jpg",
-    details:["work9-detail1","work9-detail2","work9-detail3"],
-    title:"CONCREȚIUNE I — Sutura", title_en:"CONCRETION I — The Suture",
-    subtitle:"„Prima lucrare din Concrețiune”", subtitle_en:"“The First Work in Concretion”", year:"2026", status:"Disponibilă",
-    medium:"Acrilic pe MDF, cu intervenție de basorelief din pastă minerală cu praf de marmură", medium_en:"Acrylic on MDF, with bas-relief intervention in mineral paste and marble dust",
+  { collection:"ALBASTRU",
+    full:"img/work5-full.jpg", thumb:"img/work5-full-thumb.jpg",
+    details:["work5-detail1","work5-detail2"],
+    title:"ALBASTRU V — Firul", title_en:"BLUE V — The Thread",
+    subtitle:"„Seria Petrificare”", subtitle_en:"“The Petrification Series”", year:"2026", status:"Disponibilă",
+    medium:"Acrilic impasto pe MDF", medium_en:"Acrylic impasto on MDF",
     size:"100 × 70 cm", price:"La cerere",
-    desc:"De data asta n-am mai pictat piatra — am construit-o. Am ridicat pasta minerală cu praf de marmură direct pe suprafață, în relief real, până când umărul și-a căpătat greutatea adevărată a materiei, nu doar aparența ei. Am prins figura din profil, cu privirea coborâtă spre propriul umăr, iar mâna urcă din spate și se strânge peste claviculă — intr-un un gest de auto-liniștire. Chiar lângă degete pornește sutura de aur: nu pe piept, ci pe spate, coborând de la baza gâtului peste umăr și omoplat, mai departe spre braț, ca o a doua coloană care ține trupul laolaltă din exterior. Nu e o venă care traversează carnea, ci o cusătură cu grosime reală, care leagă ceva strâns din mai multe bucăți. Sutura deschide o serie nouă — Concrețiune — în care nu mai urmăresc corpul care se preface în piatră, ci piatra care s-a adunat, strat cu strat, exact în jurul unei răni, până a devenit ea însăși o formă de vindecare.",
-    desc_en:"This time I didn't paint the stone — I built it. I raised the mineral paste with marble dust straight onto the surface, in real relief, until the shoulder gained the true weight of matter, not just its appearance. I caught the figure in profile, gaze lowered toward her own shoulder, the hand rising from behind to close over the collarbone — a gesture of self-soothing. Right beside the fingers, the gold suture begins: not on the chest, but on the back, running down from the base of the neck over the shoulder and shoulder blade, further toward the arm, like a second spine holding the body together from the outside. It isn't a vein crossing the flesh, but a stitch with real thickness, binding several pieces tightly together. Sutura opens a new series — Concretion — in which I no longer follow the body turning into stone, but the stone that has gathered, layer by layer, exactly around a wound, until it became, itself, a form of healing." },
+    desc:"Un bărbat stă așezat, cu picioarele strânse sub el, iar corpul i s-a făcut piatră — alb-cenușiu, mat, mineralizat până la umeri. Doar mâinile mai sunt vii: roz, calde, singurele care mai au sânge în ele. Încheieturile îi sunt legate cu un fir de aur, iar același fir urcă, subțire, până în palma ridicată spre lumina care intră din dreapta sus. Privind, nu știi dacă mâna oferă firul sau dacă firul o trage în sus — dacă e ofrandă sau captivitate. Asta e tot ce am vrut să pictez. Aurul aici nu e podoabă și nu vindecă nimic frumos, așa cum se folosește de obicei kintsugi; e ceea ce leagă și ceea ce trage, agentul, nu decorul. Am ținut restul corpului în cenușiu tocmai ca firul să nu aibă unde să se ascundă: într-un tablou plin de culoare ar fi fost un accent, aici e singura decizie. Face parte dintr-o serie despre petrificare — figuri prinse între viu și mineral, surprinse în clipa de dinaintea împietririi, când o parte din ele încă refuză. Aici, partea care refuză sunt mâinile: cât timp firul e cald, transformarea nu e completă.",
+    desc_en:"A man sits with his legs drawn beneath him, his body turned to stone — grey-white, matte, mineralized up to the shoulders. Only the hands are still alive: pink, warm, the only parts that still have blood in them. His wrists are bound with a gold thread, and the same thread rises, thin, into the palm lifted toward the light entering from the upper right. Looking at it, you can't tell whether the hand is offering the thread or whether the thread is pulling it upward — whether it's an offering or a captivity. That's all I wanted to paint. The gold here is not ornament, and it doesn't heal anything beautifully, the way kintsugi is usually used; it's what binds and what pulls, the agent, not the decoration. I kept the rest of the body in grey precisely so the thread would have nowhere to hide: in a painting full of color it would have been an accent, here it's the only decision. It belongs to a series about petrification — figures caught between the living and the mineral, captured in the instant before turning to stone, when part of them still resists. Here, the part that resists is the hands: as long as the thread is warm, the transformation isn't complete." },
 
-  { collection:"CONCREȚIUNE",
-    full:"img/work10-full.jpg", thumb:"img/work10-full-thumb.jpg",
-    details:["work10-detail1","work10-detail2"],
-    title:"CONCREȚIUNE II — Restituire", title_en:"CONCRETION II — Restitution",
-    subtitle:"„Ce dai înapoi nu te mai apasă”", subtitle_en:"“What You Give Back No Longer Weighs on You”", year:"2026", status:"Disponibilă",
-    medium:"Acrilic și impasto pe MDF, cu intervenție de basorelief din pastă minerală și foiță de aur", medium_en:"Acrylic and impasto on MDF, with bas-relief intervention in mineral paste and gold leaf",
+  { collection:"ALBASTRU",
+    full:"img/work3-full.jpg", thumb:"img/work3-full-thumb.jpg",
+    details:["work3-detail","tex-gold-1","tex-foot"],
+    title:"ALBASTRU IV — Coloana", title_en:"BLUE IV — The Spine",
+    subtitle:"„Fault Line”", subtitle_en:"“Fault Line”", year:"2026", status:"Disponibilă",
+    medium:"Acrilic, pastă structurală și pigment auriu în relief pe MDF", medium_en:"Acrylic, structural paste, and gold pigment in relief on MDF",
     size:"100 × 70 cm", price:"La cerere",
-    desc:"De data asta am pictat gestul opus firului care ține. Femeia stă cu spatele, capul întors peste umăr, privind în jos, iar mâna care atârnă nu mai strânge nimic — lasă să cadă, unul câte unul, fragmente mici de piatră cu vene de aur construite în basorelief. Sus, pe ceafă și de-a lungul șirei spinării, același aur curge ca o crăpătură fină, dar aici nu se mai adună — se desprinde, cade, se împrăștie pe podea, dincolo de corp. Am vrut o pictură despre eliberare: nu poți construi ceva nou cât timp ții strâns fiecare bucată din ce te-a rănit. Restituire e despre mâna care, în sfârșit, se deschide și dă înapoi lumii ce nu-i mai aparține.",
-    desc_en:"This time I painted the opposite gesture to the thread that holds. The woman stands with her back to us, head turned over her shoulder, looking down, and the hand hanging at her side no longer grips anything — it lets fall, one by one, small fragments of stone with veins of gold built in bas-relief. Above, at the nape of the neck and along the spine, the same gold flows like a fine crack, but here it no longer gathers — it breaks away, falls, scatters across the floor, beyond the body. I wanted a painting about release: you can't build something new while you're still holding tightly to every piece of what hurt you. Restituire is about the hand that, finally, opens and gives back to the world what no longer belongs to it." },
+    desc:"Un bărbat văzut din spate, desculț, în pantaloni albi, cu spatele descoperit. De-a lungul șirei spinării urcă o creastă de aur, în relief. Pare o fisură sau o rană care se deschide spre interior — este opusul. El nu se mai ține cu mâinile: se ține cu coloana pe care și-a construit-o singur. Am modelat aurul cu șpaclul, în pastă groasă și densă, construind peste suprafață ca să nască umbră și adâncime. Nu te mai repari ca să fii la fel ca înainte. Te repari ca să fii mai înalt, mai vizibil, mai solid.",
+    desc_en:"A man seen from behind, barefoot, in white trousers, his back bare. Along his spine rises a ridge of gold, in relief. It looks like a crack or a wound opening inward — it's the opposite. He no longer holds himself together with his hands: he holds himself up with the spine he built for himself. I shaped the gold with a palette knife, in thick, dense paste, building up the surface to create shadow and depth. You don't repair yourself to be the same as before. You repair yourself to be taller, more visible, more solid." },
+
+  { collection:"ALBASTRU",
+    full:"img/work4-full.jpg", thumb:"img/work4-full-thumb.jpg",
+    details:["work4-detail","tex-green"],
+    title:"ALBASTRU III — Absența", title_en:"BLUE III — Absence",
+    subtitle:"„The Imprint of Absence”", subtitle_en:"“The Imprint of Absence”", year:"2026", status:"Disponibilă",
+    medium:"Acrilic, pastă structurală și pigment auriu pe MDF", medium_en:"Acrylic, structural paste, and gold pigment on MDF",
+    size:"100 × 70 cm", price:"La cerere",
+    desc:"Un scaun vechi, o haină aruncată peste el, o pereche de pantofi dedesubt — obiecte banale, pe care le-am pictat ca și cum ar fi relicve. Figura se retrage în fundal, aproape invizibilă, o prezență care se stinge în perete. Singurul lucru care rămâne viu, ancorat în realitate, este din nou mâna, cu venele și încheieturile ei, sprijinită pe spătarul scaunului. Aici am inversat procesul obișnuit: am îngropat figura într-un fundal gros de aproape un centimetru, am întins acrilic diluat și l-am șters imediat cu o cârpă — un fel de frottage invers, în care imaginea rămâne doar în adânciturile pastei. Este o pictură despre eliberarea care vine după ce ai avut curajul să faci liniște.",
+    desc_en:"An old chair, a coat thrown over it, a pair of shoes underneath — ordinary objects that I painted as if they were relics. The figure withdraws into the background, almost invisible, a presence fading into the wall. The only thing that stays alive, anchored in reality, is once again the hand, with its veins and joints, resting on the back of the chair. Here I reversed the usual process: I buried the figure in a background nearly a centimeter thick, spread diluted acrylic over it and wiped it off immediately with a cloth — a kind of reverse frottage, where the image survives only in the paste's grooves. It's a painting about the release that comes after you've had the courage to fall silent." },
+
+  { collection:"ALBASTRU",
+    full:"img/work2-full.jpg", thumb:"img/work2-full-thumb.jpg",
+    details:["work2-detail","tex-gold-2"],
+    title:"ALBASTRU II — Limita", title_en:"BLUE II — The Limit",
+    subtitle:"„The Distance Between Us”", subtitle_en:"“The Distance Between Us”", year:"2026", status:"Disponibilă",
+    medium:"Acrilic, pastă structurală și pigment auriu pe MDF", medium_en:"Acrylic, structural paste, and gold pigment on MDF",
+    size:"100 × 70 cm", price:"La cerere",
+    desc:"Am vrut să pictez momentul în care spui „stop”. Femeia nu mai privește în lateral și nu mai evită — se uită direct în tine; ochii sunt ancora tabloului. Iar mâinile sunt totul aici: enorme, aduse în prim-plan, cu palmele spre privitor. Este gestul universal de barieră — nu te apropia mai mult — dar, în același timp, este un gest de expunere totală: îți arăt exact ceea ce încerc să opresc. Restul corpului rămâne în griuri de acrilic, aproape de piatră, iar contrastul e voit, între corpul care îngheață și mâinile care ard. Este vulnerabilitatea care devine putere.",
+    desc_en:"I wanted to paint the moment you say “stop.” The woman no longer looks away or avoids you — she looks straight at you; the eyes are the anchor of the painting. And the hands are everything here: enormous, brought to the foreground, palms turned toward the viewer. It's the universal gesture of a barrier — come no closer — but at the same time, it's a gesture of total exposure: I'm showing you exactly what I'm trying to stop. The rest of the body stays in acrylic greys, close to stone, and the contrast is deliberate, between the body that freezes and the hands that burn. It's vulnerability turning into power." },
 ];
-works.push(...works2);
 
 /* ====== I18N ====== */
 let lang = (function(){ try{ return localStorage.getItem('spLang') || 'ro'; }catch(e){ return 'ro'; } })();
@@ -507,11 +523,10 @@ function applyStaticI18n(){
   document.querySelectorAll('.lang-btn').forEach(b=> b.classList.toggle('active', b.dataset.lang===lang));
 }
 
-/* build galleries grouped by collection */
-const gridAlbastru = document.getElementById('galleryAlbastru');
-const gridConcretiune = document.getElementById('galleryConcretiune');
+/* build gallery — flat, in array order */
+const grid = document.getElementById('gallery');
 function renderGalleries(){
-  gridAlbastru.innerHTML=''; gridConcretiune.innerHTML='';
+  grid.innerHTML='';
   const detailLabel = lang==='en' ? 'Detail +' : 'Detaliu +';
   works.forEach((w,i)=>{
     const el=document.createElement('div');
@@ -524,7 +539,7 @@ function renderGalleries(){
         <div><h3>${tr(w,'title')}</h3><div class="meta">${tr(w,'medium')}</div></div>
         <span class="plus">${detailLabel}</span>
       </div>`;
-    (w.collection==="CONCREȚIUNE" ? gridConcretiune : gridAlbastru).appendChild(el);
+    grid.appendChild(el);
   });
 }
 
@@ -532,7 +547,7 @@ function renderGalleries(){
 let cur=0;
 function openLb(i){
   cur=i; const w=works[i];
-  document.getElementById('lbColl').textContent=(lang==='en'?'Collection ':'Colecția ')+collectionText(w);
+  document.getElementById('lbColl').textContent= lang==='en' ? 'Artwork' : 'Lucrare';
   document.getElementById('lbTitle').textContent=tr(w,'title');
   document.getElementById('lbYear').textContent=[tr(w,'subtitle'),w.year].filter(Boolean).join(" · ");
   document.getElementById('lbDesc').textContent=tr(w,'desc');
