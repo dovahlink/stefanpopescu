@@ -60,7 +60,7 @@
   header.solid::before{background:rgba(8,9,11,.94)}
   header.solid{border-bottom:1px solid var(--line)}
   nav{display:flex;align-items:center;justify-content:space-between;height:74px}
-  .brand{font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:.18em;text-transform:uppercase}
+  .brand{font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
   .brand b{color:var(--gold);font-weight:600}
   .nav-right{display:flex;align-items:center;gap:28px}
   .navlinks{display:flex;gap:34px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
@@ -80,7 +80,7 @@
     opacity:.55;transform:scale(1.05);filter:saturate(1.05)}
   .hero::after{content:"";position:absolute;inset:0;
     background:radial-gradient(120% 90% at 70% 30%,rgba(11,13,15,.15),rgba(11,13,15,.75) 55%,var(--bg) 92%)}
-  .hero-inner{position:relative;z-index:2;padding:120px 0 60px}
+  .hero-inner{position:relative;z-index:2;padding-top:120px;padding-bottom:60px}
   .hero h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;margin:.18em 0 .3em}
   .hero h1 span{display:block;color:var(--gold-soft);font-style:italic;font-weight:400}
   .hero p{max-width:44ch;color:#d7d2c8;font-size:1.08rem}
@@ -102,16 +102,6 @@
   .sec-head h2{font-size:clamp(2.1rem,5vw,3.2rem);margin:.25em 0 .35em}
   .sec-head p{color:var(--muted)}
 
-  /* COLLECTIONS */
-  .collection{margin-bottom:90px}
-  .collection:last-child{margin-bottom:0}
-  .coll-head{max-width:720px;margin:0 auto 48px;text-align:center}
-  .coll-head .eyebrow{margin-bottom:10px;display:block}
-  .coll-head h3{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:14px}
-  .coll-head p{color:var(--muted);font-size:.98rem}
-  .coll-divider{display:flex;align-items:center;gap:18px;max-width:720px;margin:0 auto 56px;color:var(--muted)}
-  .coll-divider i{flex:1;height:1px;background:var(--line)}
-
   /* GALLERY */
   .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:30px}
   .work{position:relative;cursor:pointer;background:var(--panel);
@@ -124,7 +114,10 @@
     background:linear-gradient(to top,rgba(6,7,9,.92),rgba(6,7,9,.55) 55%,transparent);
     display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
   .work-cap h3{font-size:1.7rem;line-height:1.1}
-  .work-cap .meta{font-size:.76rem;color:var(--muted);letter-spacing:.06em;margin-top:4px}
+  .work-cap .meta{font-size:.76rem;color:var(--muted);letter-spacing:.06em;margin-top:4px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .work:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .work-cap .plus{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
     white-space:nowrap;padding-bottom:4px;opacity:.85}
   .badge{position:absolute;top:16px;left:16px;z-index:3;font-size:.64rem;letter-spacing:.18em;
@@ -167,14 +160,18 @@
     opacity:0;transition:opacity .35s}
   .lb.open{display:block;opacity:1;overflow-y:auto}
   .lb-inner{margin:0 auto;max-width:1150px;width:100%;padding:72px 74px 46px;
-    display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;min-height:100dvh}
-  .lb-main img{width:100%;max-height:80vh;object-fit:contain;border-radius:3px}
+    display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;align-content:center;min-height:100dvh}
+  .lb-main{align-self:start;position:sticky;top:72px}
+  .lb-main img{width:100%;max-height:calc(100dvh - 120px);object-fit:contain;border-radius:3px}
   .lb-info .eyebrow{margin-bottom:14px;display:block}
+  .lb-info .lb-eyebrow{display:flex;justify-content:space-between;gap:12px}
+  .lb-count{color:var(--muted);letter-spacing:.2em}
   .lb-info h3{font-size:2.6rem;line-height:1.05;margin-bottom:8px}
   .lb-info .yr{color:var(--gold-soft);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:22px}
   .lb-info .spec{border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
-  .lb-info .spec div{display:flex;justify-content:space-between;padding:9px 0;font-size:.9rem;border-bottom:1px solid var(--line)}
-  .lb-info .spec .k{color:var(--muted)}
+  .lb-info .spec div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:9px 0;font-size:.9rem;border-bottom:1px solid var(--line)}
+  .lb-info .spec .k{color:var(--muted);flex-shrink:0}
+  .lb-info .spec div > span:last-child{text-align:right}
   .lb-info .desc{color:#c8c4bb;margin:20px 0 24px;font-size:.98rem}
   .lb-detail{margin-top:20px}
   .lb-detail .eyebrow{font-size:.64rem;display:block;margin-bottom:10px}
@@ -192,17 +189,22 @@
   .price-tag{color:var(--gold-soft);font-size:1.15rem}
 
   @media(max-width:860px){
-    .navlinks{position:fixed;inset:0;top:0;background:rgba(8,9,11,.98);flex-direction:column;
+    .navlinks{position:fixed;inset:0;top:0;background:#08090b;flex-direction:column;
       justify-content:center;align-items:center;gap:30px;font-size:1rem;transform:translateX(100%);
       transition:transform .4s;z-index:60}
     .navlinks.show{transform:translateX(0)}
-    .burger{display:block;z-index:70}
+    .burger{display:block;z-index:70;width:32px;text-align:center}
+    .nav-right{gap:14px}
+    .brand{font-size:1.02rem;letter-spacing:.1em}
+    .hero .eyebrow{font-size:.64rem;letter-spacing:.2em}
     .gallery{grid-template-columns:1fr}
     .about{grid-template-columns:1fr;gap:36px}
     .contact-grid{grid-template-columns:1fr;gap:36px}
-    .lb-inner{grid-template-columns:1fr;padding:70px 16px 40px;gap:22px;align-items:start}
+    .lb-inner{grid-template-columns:1fr;padding:70px 16px 96px;gap:22px;align-items:start;align-content:start}
+    .lb-main{position:static}
     .lb-main img{max-height:60vh}
-    .lb-nav{width:44px;height:44px}.lb-prev{left:10px}.lb-next{right:10px}
+    .lb-nav{width:46px;height:46px;top:auto;bottom:18px;transform:none}.lb-prev{left:16px}.lb-next{right:16px}
+    .lb-close{top:14px;right:14px}
   }
 </style>
 </head>
@@ -261,7 +263,7 @@
   <div class="wrap">
     <div class="about">
       <div class="about-img">
-        <img src="img/work8-full.jpg" alt="Lucrare reprezentativă" data-en-alt="Representative work">
+        <img src="img/work-hungup-full.jpg" alt="Hung Up — autoportret" data-en-alt="Hung Up — self-portrait" loading="lazy">
         <span class="frame"></span>
       </div>
       <div>
@@ -316,13 +318,13 @@
 
 <!-- LIGHTBOX -->
 <div class="lb" id="lb">
-  <button class="lb-close" onclick="closeLb()">&times;</button>
-  <button class="lb-nav lb-prev" onclick="stepLb(-1)">&#8249;</button>
-  <button class="lb-nav lb-next" onclick="stepLb(1)">&#8250;</button>
+  <button class="lb-close" onclick="closeLb()" aria-label="Închide" data-en-aria-label="Close">&times;</button>
+  <button class="lb-nav lb-prev" onclick="stepLb(-1)" aria-label="Lucrarea anterioară" data-en-aria-label="Previous work">&#8249;</button>
+  <button class="lb-nav lb-next" onclick="stepLb(1)" aria-label="Lucrarea următoare" data-en-aria-label="Next work">&#8250;</button>
   <div class="lb-inner">
     <div class="lb-main"><img id="lbImg" src="" alt=""></div>
     <div class="lb-info">
-      <span class="eyebrow" id="lbColl">Lucrare</span>
+      <span class="eyebrow lb-eyebrow"><span id="lbColl">Lucrare</span><span class="lb-count" id="lbCount"></span></span>
       <h3 id="lbTitle"></h3>
       <div class="yr" id="lbYear"></div>
       <p class="desc" id="lbDesc"></p>
@@ -359,7 +361,7 @@ const works = [
     desc:"Lucrarea explorează fragilitatea echilibrului dintre existență și dispariție. Suspendarea devine o stare a ființei, un interval instabil în care nimic nu este definitiv pierdut, dar nici pe deplin recuperat. Între rezistență și abandon, materia și viața împart aceeași incertitudine.",
     desc_en:"The piece explores the fragile balance between existence and disappearance. Suspension becomes a state of being, an unstable interval in which nothing is definitively lost, yet nothing is fully recovered either. Between resistance and surrender, matter and life share the same uncertainty." },
 
-  { full:"img/work-presiune-full.jpg", thumb:"img/work-presiune-full-thumb.jpg",
+  { full:"img/work-presiune-full.jpg", thumb:"img/work-presiune-full-thumb.jpg", pos:"8% 50%",
     title:"Presiune Negativă", title_en:"Negative Pressure",
     subtitle:"Autoportret despre timp și identitate", subtitle_en:"A self-portrait about time and identity",
     year:"2026", status:"Disponibilă",
@@ -368,7 +370,7 @@ const works = [
     desc:"Timpul exercită asupra corpului o presiune tăcută și continuă, deformându-i materia și modificându-i limitele. Corpul se transformă, în timp ce chipul păstrează conștiința propriei identități. O reflecție asupra decalajului dintre permanența sinelui și transformarea inevitabilă a materiei.",
     desc_en:"Time exerts on the body a silent, continuous pressure, deforming its matter and reshaping its limits. The body transforms, while the face keeps the awareness of its own identity. A reflection on the gap between the permanence of the self and the inevitable transformation of matter." },
 
-  { full:"img/work-hungup-full.jpg", thumb:"img/work-hungup-full-thumb.jpg",
+  { full:"img/work-hungup-full.jpg", thumb:"img/work-hungup-full-thumb.jpg", pos:"50% 15%",
     title:"Hung Up", title_en:"Hung Up",
     year:"2026", status:"Disponibilă",
     medium:"Tehnică mixtă: culori acrilice, pastă de modelaj și lac acrilic pe MDF", medium_en:"Mixed media: acrylic colors, modeling paste, and acrylic varnish on MDF",
@@ -384,8 +386,7 @@ const works = [
     desc:"Autoportret simbolic despre vulnerabilitatea umană, în care corpul devine locul confruntării dintre suferință, rezistență și propria identitate. Inițial construisem mental compoziția cu un personaj feminin, dar m-am gândit ca pot fi suspectat ca fiind o „bestie misogină”.. așa că m-am „sacrificat”.. Probabil va mai fi în lucru o vreme, până îi voi găsi varianta cea mai rafinată.",
     desc_en:"A symbolic self-portrait about human vulnerability, in which the body becomes the site of confrontation between suffering, resistance, and one's own identity. I had originally pictured the composition with a female figure, but I thought I might be suspected of being a “misogynistic beast”… so I “sacrificed myself” instead. It'll probably stay a work in progress for a while, until I find its most refined version." },
 
-  { collection:"CONCREȚIUNE",
-    full:"img/work10-full.jpg", thumb:"img/work10-full-thumb.jpg",
+  { full:"img/work10-full.jpg", thumb:"img/work10-full-thumb.jpg",
     details:["work10-detail1","work10-detail2"],
     title:"Restituire", title_en:"Restitution",
     subtitle:"„Ce dai înapoi nu te mai apasă”", subtitle_en:"“What You Give Back No Longer Weighs on You”", year:"2026", status:"Disponibilă",
@@ -394,8 +395,7 @@ const works = [
     desc:"De data asta am pictat gestul opus firului care ține. Femeia stă cu spatele, capul întors peste umăr, privind în jos, iar mâna care atârnă nu mai strânge nimic — lasă să cadă, unul câte unul, fragmente mici de piatră cu vene de aur construite în basorelief. Sus, pe ceafă și de-a lungul șirei spinării, același aur curge ca o crăpătură fină, dar aici nu se mai adună — se desprinde, cade, se împrăștie pe podea, dincolo de corp. Am vrut o pictură despre eliberare: nu poți construi ceva nou cât timp ții strâns fiecare bucată din ce te-a rănit. Restituire e despre mâna care, în sfârșit, se deschide și dă înapoi lumii ce nu-i mai aparține.",
     desc_en:"This time I painted the opposite gesture to the thread that holds. The woman stands with her back to us, head turned over her shoulder, looking down, and the hand hanging at her side no longer grips anything — it lets fall, one by one, small fragments of stone with veins of gold built in bas-relief. Above, at the nape of the neck and along the spine, the same gold flows like a fine crack, but here it no longer gathers — it breaks away, falls, scatters across the floor, beyond the body. I wanted a painting about release: you can't build something new while you're still holding tightly to every piece of what hurt you. Restituire is about the hand that, finally, opens and gives back to the world what no longer belongs to it." },
 
-  { collection:"CONCREȚIUNE",
-    full:"img/work9-full.jpg", thumb:"img/work9-full-thumb.jpg",
+  { full:"img/work9-full.jpg", thumb:"img/work9-full-thumb.jpg",
     details:["work9-detail1","work9-detail2","work9-detail3"],
     title:"Sutura", title_en:"The Suture",
     subtitle:"„Prima lucrare din Concrețiune”", subtitle_en:"“The First Work in Concretion”", year:"2026", status:"Disponibilă",
@@ -404,8 +404,7 @@ const works = [
     desc:"De data asta n-am mai pictat piatra — am construit-o. Am ridicat pasta minerală cu praf de marmură direct pe suprafață, în relief real, până când umărul și-a căpătat greutatea adevărată a materiei, nu doar aparența ei. Am prins figura din profil, cu privirea coborâtă spre propriul umăr, iar mâna urcă din spate și se strânge peste claviculă — intr-un un gest de auto-liniștire. Chiar lângă degete pornește sutura de aur: nu pe piept, ci pe spate, coborând de la baza gâtului peste umăr și omoplat, mai departe spre braț, ca o a doua coloană care ține trupul laolaltă din exterior. Nu e o venă care traversează carnea, ci o cusătură cu grosime reală, care leagă ceva strâns din mai multe bucăți. Sutura deschide o serie nouă — Concrețiune — în care nu mai urmăresc corpul care se preface în piatră, ci piatra care s-a adunat, strat cu strat, exact în jurul unei răni, până a devenit ea însăși o formă de vindecare.",
     desc_en:"This time I didn't paint the stone — I built it. I raised the mineral paste with marble dust straight onto the surface, in real relief, until the shoulder gained the true weight of matter, not just its appearance. I caught the figure in profile, gaze lowered toward her own shoulder, the hand rising from behind to close over the collarbone — a gesture of self-soothing. Right beside the fingers, the gold suture begins: not on the chest, but on the back, running down from the base of the neck over the shoulder and shoulder blade, further toward the arm, like a second spine holding the body together from the outside. It isn't a vein crossing the flesh, but a stitch with real thickness, binding several pieces tightly together. Sutura opens a new series — Concretion — in which I no longer follow the body turning into stone, but the stone that has gathered, layer by layer, exactly around a wound, until it became, itself, a form of healing." },
 
-  { collection:"ALBASTRU",
-    full:"img/work8-full.jpg", thumb:"img/work8-full-thumb.jpg",
+  { full:"img/work8-full.jpg", thumb:"img/work8-full-thumb.jpg",
     details:["work8-detail1","work8-detail2","work8-detail3"],
     title:"Pragul", title_en:"The Threshold",
     subtitle:"„Nici piatră, nici carne”", subtitle_en:"“Neither Stone Nor Flesh”", year:"2026", status:"Disponibilă",
@@ -414,8 +413,7 @@ const works = [
     desc:"Aici am împărțit corpul exact pe mijloc: o jumătate s-a făcut piatră, crăpată, aproape sticloasă; cealaltă a rămas carne caldă. Un singur trup prins în pragul dintre ele. Mâinile — una de piatră, una vie — se odihnesc fiecare pe umărul care-i seamănă, ca și cum s-ar ține pe sine din ambele părți deodată, fără să știe pe care s-o creadă mai adevărată. Exact acolo unde se întâlnesc cele două jumătăți, pe șira spinării, am tras un fir subțire de aur, singurul lucru care le ține împreună fără să le amestece. Pragul nu e despre a alege între a rămâne piatră sau a rămâne carne. E despre tot ce se întâmplă cât timp nu alegi niciuna.",
     desc_en:"Here I split the body exactly down the middle: one half turned to stone, cracked, almost glassy; the other stayed warm flesh. A single body caught on the threshold between them. The hands — one of stone, one alive — each rest on the shoulder that matches them, as if holding on to itself from both sides at once, not knowing which one to believe is truer. Exactly where the two halves meet, along the spine, I drew a thin thread of gold, the only thing holding them together without blending them. The Threshold isn't about choosing to stay stone or to stay flesh. It's about everything that happens while you choose neither." },
 
-  { collection:"ALBASTRU",
-    full:"img/work7-full.jpg", thumb:"img/work7-full-thumb.jpg",
+  { full:"img/work7-full.jpg", thumb:"img/work7-full-thumb.jpg",
     details:["work7-detail2","work7-detail1"],
     title:"Emergența", title_en:"Emergence",
     subtitle:"„Ce se ridică din adânc”", subtitle_en:"“What Rises from the Deep”", year:"2026", status:"Disponibilă",
@@ -424,8 +422,7 @@ const works = [
     desc:"De data asta nu m-a interesat scufundarea, ci ce vine după ea. Capul e dat pe spate, în lumina care cade dintr-o parte, iar de la piept până la talpă coboară o singură venă de aur — subțire, continuă, ca o fisură care arată drumul spre exterior a tot ce a stat îngropat înăuntru. Corpul e cenușiu, aproape mineral, dar linia de aur îl străbate întreg, dintr-o singură mișcare, fără să se rupă. Am construit fundalul în straturi adânci de albastru și verde întunecat, ca o apă sau o piatră din care figura se desprinde. Emergența e despre momentul în care rana devine drum — singurul loc pe unde poți ieși e exact pe unde ai fost rupt.",
     desc_en:"This time I wasn't interested in sinking, but in what comes after it. The head is tilted back, in light falling from one side, and from chest to sole a single vein of gold runs down — thin, continuous, like a crack showing the way out for everything that lay buried inside. The body is grey, almost mineral, but the gold line runs through it whole, in a single unbroken movement. I built the background in deep layers of blue and dark green, like water or stone from which the figure breaks free. Emergence is about the moment when the wound becomes a way out — the only place you can leave from is exactly where you were broken." },
 
-  { collection:"ALBASTRU",
-    full:"img/work6-full.jpg", thumb:"img/work6-full-thumb.jpg",
+  { full:"img/work6-full.jpg", thumb:"img/work6-full-thumb.jpg",
     details:["work6-detail1","work6-detail2"],
     title:"Apnee", title_en:"Apnea",
     subtitle:"„Ultimul strop de energie”", subtitle_en:"“The Last Drop of Energy”", year:"2026", status:"Disponibilă",
@@ -434,8 +431,7 @@ const works = [
     desc:"O figură plutește într-un vortex de albastru închis, cu glezna încă legată de adânc printr-un lanț ruginit. Tot restul corpului i se arcuiește în sus, spre lumină, iar o dâră subțire de bule urcă înaintea ei — ultimul suflu transformat în rugăciune. Am vrut să pictez acel moment în care te simți ancorat, fără aer, și alegi să-ți folosești ultimul strop de energie ca să arăți încotro vrei să mergi. Am lucrat totul în cuțit, cu impasto puternic, ca apa să capete greutate fizică — straturile groase, aproape sculpturale, o fac să se simtă densă, grea, în timp ce lumina centrală sparge textura. E o pictură pe care trebuie s-o vezi de aproape ca să-i simți adâncimea.",
     desc_en:"A figure floats in a vortex of dark blue, one ankle still bound to the depths by a rusted chain. The rest of the body arches upward, toward the light, while a thin trail of bubbles rises ahead of it — the last breath turned into a prayer. I wanted to paint that moment when you feel anchored, out of air, and you choose to spend your last drop of energy showing which way you want to go. I worked everything with the palette knife, in heavy impasto, so the water would gain physical weight — the thick, almost sculptural layers make it feel dense and heavy, while the central light breaks through the texture. It's a painting you have to see up close to feel its depth." },
 
-  { collection:"ALBASTRU",
-    full:"img/work5-full.jpg", thumb:"img/work5-full-thumb.jpg",
+  { full:"img/work5-full.jpg", thumb:"img/work5-full-thumb.jpg",
     details:["work5-detail1","work5-detail2"],
     title:"Firul", title_en:"The Thread",
     subtitle:"„Seria Petrificare”", subtitle_en:"“The Petrification Series”", year:"2026", status:"Disponibilă",
@@ -444,8 +440,7 @@ const works = [
     desc:"Un bărbat stă așezat, cu picioarele strânse sub el, iar corpul i s-a făcut piatră — alb-cenușiu, mat, mineralizat până la umeri. Doar mâinile mai sunt vii: roz, calde, singurele care mai au sânge în ele. Încheieturile îi sunt legate cu un fir de aur, iar același fir urcă, subțire, până în palma ridicată spre lumina care intră din dreapta sus. Privind, nu știi dacă mâna oferă firul sau dacă firul o trage în sus — dacă e ofrandă sau captivitate. Asta e tot ce am vrut să pictez. Aurul aici nu e podoabă și nu vindecă nimic frumos, așa cum se folosește de obicei kintsugi; e ceea ce leagă și ceea ce trage, agentul, nu decorul. Am ținut restul corpului în cenușiu tocmai ca firul să nu aibă unde să se ascundă: într-un tablou plin de culoare ar fi fost un accent, aici e singura decizie. Face parte dintr-o serie despre petrificare — figuri prinse între viu și mineral, surprinse în clipa de dinaintea împietririi, când o parte din ele încă refuză. Aici, partea care refuză sunt mâinile: cât timp firul e cald, transformarea nu e completă.",
     desc_en:"A man sits with his legs drawn beneath him, his body turned to stone — grey-white, matte, mineralized up to the shoulders. Only the hands are still alive: pink, warm, the only parts that still have blood in them. His wrists are bound with a gold thread, and the same thread rises, thin, into the palm lifted toward the light entering from the upper right. Looking at it, you can't tell whether the hand is offering the thread or whether the thread is pulling it upward — whether it's an offering or a captivity. That's all I wanted to paint. The gold here is not ornament, and it doesn't heal anything beautifully, the way kintsugi is usually used; it's what binds and what pulls, the agent, not the decoration. I kept the rest of the body in grey precisely so the thread would have nowhere to hide: in a painting full of color it would have been an accent, here it's the only decision. It belongs to a series about petrification — figures caught between the living and the mineral, captured in the instant before turning to stone, when part of them still resists. Here, the part that resists is the hands: as long as the thread is warm, the transformation isn't complete." },
 
-  { collection:"ALBASTRU",
-    full:"img/work3-full.jpg", thumb:"img/work3-full-thumb.jpg",
+  { full:"img/work3-full.jpg", thumb:"img/work3-full-thumb.jpg",
     details:["work3-detail","tex-gold-1","tex-foot"],
     title:"Coloana", title_en:"The Spine",
     subtitle:"„Fault Line”", subtitle_en:"“Fault Line”", year:"2026", status:"Disponibilă",
@@ -454,8 +449,7 @@ const works = [
     desc:"Un bărbat văzut din spate, desculț, în pantaloni albi, cu spatele descoperit. De-a lungul șirei spinării urcă o creastă de aur, în relief. Pare o fisură sau o rană care se deschide spre interior — este opusul. El nu se mai ține cu mâinile: se ține cu coloana pe care și-a construit-o singur. Am modelat aurul cu șpaclul, în pastă groasă și densă, construind peste suprafață ca să nască umbră și adâncime. Nu te mai repari ca să fii la fel ca înainte. Te repari ca să fii mai înalt, mai vizibil, mai solid.",
     desc_en:"A man seen from behind, barefoot, in white trousers, his back bare. Along his spine rises a ridge of gold, in relief. It looks like a crack or a wound opening inward — it's the opposite. He no longer holds himself together with his hands: he holds himself up with the spine he built for himself. I shaped the gold with a palette knife, in thick, dense paste, building up the surface to create shadow and depth. You don't repair yourself to be the same as before. You repair yourself to be taller, more visible, more solid." },
 
-  { collection:"ALBASTRU",
-    full:"img/work4-full.jpg", thumb:"img/work4-full-thumb.jpg",
+  { full:"img/work4-full.jpg", thumb:"img/work4-full-thumb.jpg",
     details:["work4-detail","tex-green"],
     title:"Absența", title_en:"Absence",
     subtitle:"„The Imprint of Absence”", subtitle_en:"“The Imprint of Absence”", year:"2026", status:"Disponibilă",
@@ -464,8 +458,7 @@ const works = [
     desc:"Un scaun vechi, o haină aruncată peste el, o pereche de pantofi dedesubt — obiecte banale, pe care le-am pictat ca și cum ar fi relicve. Figura se retrage în fundal, aproape invizibilă, o prezență care se stinge în perete. Singurul lucru care rămâne viu, ancorat în realitate, este din nou mâna, cu venele și încheieturile ei, sprijinită pe spătarul scaunului. Aici am inversat procesul obișnuit: am îngropat figura într-un fundal gros de aproape un centimetru, am întins acrilic diluat și l-am șters imediat cu o cârpă — un fel de frottage invers, în care imaginea rămâne doar în adânciturile pastei. Este o pictură despre eliberarea care vine după ce ai avut curajul să faci liniște.",
     desc_en:"An old chair, a coat thrown over it, a pair of shoes underneath — ordinary objects that I painted as if they were relics. The figure withdraws into the background, almost invisible, a presence fading into the wall. The only thing that stays alive, anchored in reality, is once again the hand, with its veins and joints, resting on the back of the chair. Here I reversed the usual process: I buried the figure in a background nearly a centimeter thick, spread diluted acrylic over it and wiped it off immediately with a cloth — a kind of reverse frottage, where the image survives only in the paste's grooves. It's a painting about the release that comes after you've had the courage to fall silent." },
 
-  { collection:"ALBASTRU",
-    full:"img/work2-full.jpg", thumb:"img/work2-full-thumb.jpg",
+  { full:"img/work2-full.jpg", thumb:"img/work2-full-thumb.jpg",
     details:["work2-detail","tex-gold-2"],
     title:"Limita", title_en:"The Limit",
     subtitle:"„The Distance Between Us”", subtitle_en:"“The Distance Between Us”", year:"2026", status:"Disponibilă",
@@ -479,7 +472,6 @@ const works = [
 let lang = (function(){ try{ return localStorage.getItem('spLang') || 'ro'; }catch(e){ return 'ro'; } })();
 const STATUS_EN = { "Disponibilă":"Available" };
 const PRICE_EN = { "La cerere":"On request" };
-const COLLECTION_EN = { "ALBASTRU":"BLUE", "CONCREȚIUNE":"CONCRETION" };
 const TITLE_RO = "Ștefan Popescu — Pictură contemporană";
 const TITLE_EN = "Ștefan Popescu — Contemporary Painting";
 const DESC_RO = "Ștefan Popescu — pictor autodidact. Lucrări figurative în tehnică mixtă, despre fragilitate, tensiune și urmele timpului.";
@@ -490,7 +482,6 @@ const OGDESC_EN = "Paintings about fragility, tension, and the way a person trie
 function tr(w,field){ const v = w[field+'_en']; return lang==='en' && v ? v : w[field]; }
 function statusText(w){ return lang==='en' ? (STATUS_EN[w.status]||w.status) : w.status; }
 function priceText(w){ return lang==='en' ? (PRICE_EN[w.price]||w.price) : w.price; }
-function collectionText(w){ return lang==='en' ? (COLLECTION_EN[w.collection]||w.collection) : w.collection; }
 
 function setMeta(sel, content){ const el=document.querySelector(sel); if(el) el.setAttribute('content', content); }
 
@@ -527,14 +518,18 @@ function applyStaticI18n(){
 const grid = document.getElementById('gallery');
 function renderGalleries(){
   grid.innerHTML='';
-  const detailLabel = lang==='en' ? 'Detail +' : 'Detaliu +';
+  const detailLabel = lang==='en' ? 'View +' : 'Vezi +';
   works.forEach((w,i)=>{
     const el=document.createElement('div');
     el.className='work';
+    el.tabIndex=0;
+    el.setAttribute('role','button');
+    el.setAttribute('aria-label', tr(w,'title'));
     el.onclick=()=>openLb(i);
+    el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openLb(i); } };
     el.innerHTML=`
       <span class="badge">${statusText(w)}</span>
-      <div class="work-img"><img src="${w.thumb}" alt="${tr(w,'title')}" loading="lazy"></div>
+      <div class="work-img"><img src="${w.thumb}" alt="${tr(w,'title')}" loading="lazy"${w.pos?` style="object-position:${w.pos}"`:''}></div>
       <div class="work-cap">
         <div><h3>${tr(w,'title')}</h3><div class="meta">${tr(w,'medium')}</div></div>
         <span class="plus">${detailLabel}</span>
@@ -567,20 +562,45 @@ function openLb(i){
     if(idx===0)im.classList.add('active');
     strip.appendChild(im);
   });
+  /* hide the "view in detail" strip when there is only the full piece */
+  document.getElementById('lbDetailWrap').style.display = views.length>1 ? '' : 'none';
+  document.getElementById('lbCount').textContent = (i+1)+' / '+works.length;
+  const lbImg=document.getElementById('lbImg');
+  lbImg.alt=tr(w,'title');
   lbShow(w.full);
-  document.getElementById('lb').classList.add('open');
+  const lb=document.getElementById('lb');
+  const wasOpen=lb.classList.contains('open');
+  lb.classList.add('open');
+  lb.scrollTop=0;
   document.body.style.overflow='hidden';
+  if(!wasOpen){ lastFocus=document.activeElement; document.querySelector('.lb-close').focus({preventScroll:true}); }
 }
+let lastFocus=null;
 function lbShow(src){document.getElementById('lbImg').src=src;}
-function closeLb(){document.getElementById('lb').classList.remove('open');document.body.style.overflow='';}
+function closeLb(){
+  document.getElementById('lb').classList.remove('open');
+  document.body.style.overflow='';
+  if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
 function stepLb(d){openLb((cur+d+works.length)%works.length);}
-document.getElementById('lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb();});
+document.getElementById('lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.classList.contains('lb-inner'))closeLb();});
 document.addEventListener('keydown',e=>{
   if(!document.getElementById('lb').classList.contains('open'))return;
   if(e.key==='Escape')closeLb();
   if(e.key==='ArrowRight')stepLb(1);
   if(e.key==='ArrowLeft')stepLb(-1);
 });
+/* swipe left/right on the image (mobile) */
+(function(){
+  const area=document.querySelector('.lb-main'); let x0=null,y0=null;
+  area.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  area.addEventListener('touchend',e=>{
+    if(x0===null)return;
+    const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) stepLb(dx<0?1:-1);
+    x0=null;
+  },{passive:true});
+})();
 
 /* language switch */
 function setLang(l){
@@ -595,8 +615,19 @@ document.querySelectorAll('.lang-btn').forEach(b=> b.onclick = ()=> setLang(b.da
 /* nav */
 const hdr=document.getElementById('hdr');
 addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>60));
-document.getElementById('burger').onclick=()=>document.getElementById('navlinks').classList.toggle('show');
-function closeNav(){document.getElementById('navlinks').classList.remove('show');}
+const burger=document.getElementById('burger');
+burger.setAttribute('aria-expanded','false');
+burger.onclick=()=>{
+  const open=document.getElementById('navlinks').classList.toggle('show');
+  burger.innerHTML = open ? '&times;' : '&#9776;';
+  burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.body.style.overflow = open ? 'hidden' : '';
+};
+function closeNav(){
+  document.getElementById('navlinks').classList.remove('show');
+  burger.innerHTML='&#9776;'; burger.setAttribute('aria-expanded','false');
+  document.body.style.overflow='';
+}
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 /* form -> mailto */
