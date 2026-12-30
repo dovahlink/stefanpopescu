@@ -1,0 +1,10 @@
+# Poze brute (materiale sursă), nu se publică
+WhatsApp Image *.jpeg
+WhatsApp Image *.jpg
+
+# Setări personale Claude Code
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Notițe interne, rămân doar pe calculator
+CLAUDE.md
