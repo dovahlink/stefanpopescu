@@ -254,8 +254,9 @@
   .list-pdf{margin-top:30px}
 
   /* ABOUT */
-  .about{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:start}
-  .about h2{font-size:clamp(2rem,4.5vw,3rem);margin:0;line-height:1.1}
+  .about{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:80px;align-items:center}
+  .about img{width:100%;border:1px solid var(--line)}
+  .about h2{font-size:clamp(2rem,4.5vw,3rem);margin:0 0 .6em;line-height:1.1}
   .cinfo{max-width:460px;margin:0 auto}
   .contact .sec-head{margin-bottom:44px}
   .about p{color:#d7d2c8;margin-bottom:16px;max-width:60ch;font-size:1.05rem}
@@ -307,7 +308,7 @@
     #galerie{padding-top:0}
     .list a{grid-template-columns:1fr auto auto;gap:2px 14px}.list .m{grid-column:1/-1;grid-row:2}
     .gallery{grid-template-columns:1fr;gap:56px}
-    .about{grid-template-columns:1fr;gap:24px}
+    .about{grid-template-columns:1fr;gap:36px}
     .lb-inner{grid-template-columns:1fr;padding:70px 16px 112px;gap:22px;align-items:start;align-content:start}
     .lb-main img{max-height:60vh}
     .lb-nav{width:46px;height:46px;top:auto;bottom:18px;transform:none}.lb-prev{left:16px}.lb-next{right:16px}
@@ -377,8 +378,9 @@
 <section id="despre">
   <div class="wrap">
     <div class="about">
-      <h2 data-en="About the artist">Despre artist</h2>
+      <img src="img/stefan-popescu.webp" width="1000" height="1183" loading="lazy" alt="Portret fotografic al artistului Ștefan Popescu" data-en-alt="Photographic portrait of the artist Ștefan Popescu">
       <div>
+        <h2 data-en="About the artist">Despre artist</h2>
         <p data-en="Ștefan Popescu is a self-taught painter with a professional background in engineering.">Ștefan Popescu este pictor autodidact, cu pregătire profesională în inginerie.</p>
         <p data-en="His artistic practice investigates the human body as a vulnerable and unstable structure. Anatomy becomes the ground for transformations that alter the relationship between form, identity and matter.">Practica sa artistică investighează corpul uman ca structură vulnerabilă și instabilă. Anatomia devine terenul unor transformări care modifică raportul dintre formă, identitate și materie.</p>
         <p data-en="Through figurative painting and mixed media, the artist explores deformation, fragmentation and bodily discontinuity, pursuing the tension between the recognisable and the impossible.">Prin pictură figurativă și tehnică mixtă, artistul explorează deformarea, fragmentarea și discontinuitatea corporală, urmărind tensiunea dintre recognoscibil și imposibil.</p>
