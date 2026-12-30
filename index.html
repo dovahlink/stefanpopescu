@@ -109,6 +109,7 @@
   .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 30px;align-items:start}
   .work{cursor:pointer}
   .work.wide{grid-column:1/-1}
+  .work.solo{grid-column:1/-1;justify-self:center;width:calc(50% - 15px)}
   .work-img{overflow:hidden;background:#0a0c0e;border:1px solid var(--line);border-radius:3px}
   .work-img img{width:100%;height:auto;transition:opacity .3s}
   .work:hover .work-img img{opacity:.88}
@@ -196,6 +197,7 @@
     .scroll-hint{display:none}
     .series + .series{margin-top:72px}
     .gallery{grid-template-columns:1fr}
+    .work.solo{width:100%}
     .about{grid-template-columns:1fr;gap:36px}
     .contact-grid{grid-template-columns:1fr;gap:36px}
     .lb-inner{grid-template-columns:1fr;padding:70px 16px 112px;gap:22px;align-items:start;align-content:start}
@@ -341,7 +343,7 @@ const series = {
   A:{ name:"Transformări corporale", name_en:"Bodily Transformations" },
   B:{ name:"Corp și materie", name_en:"Body and Matter" }
 };
-/* ====== LUCRĂRI (editabile) — în ordinea afișării; "wide" = lucrare orizontală, pe toată lățimea ====== */
+/* ====== LUCRĂRI (editabile) — în ordinea afișării; "wide" = lucrare orizontală, pe toată lățimea; "solo" = ultima din serie, centrată ====== */
 const works = [
   { series:"A", full:"img/work-hungup-full.jpg", thumb:"img/work-hungup-full-thumb.webp",
     title:"Hung Up", year:"2026",
@@ -391,6 +393,27 @@ const works = [
     size:"100 × 70 cm",
     desc:"Umărul are greutatea și relieful pietrei. O fisură coboară de la gât spre spate, iar mâna se strânge lângă ea, într-un gest de auto-liniștire. Materia s-a adunat strat cu strat în jurul unei răni, până a devenit o formă de vindecare.",
     desc_en:"The shoulder has the weight and relief of stone. A crack runs from the neck down the back, and the hand closes beside it in a gesture of self-soothing. Matter has gathered layer by layer around a wound, until it became a form of healing." },
+
+  { series:"B", full:"img/work3-full.jpg", thumb:"img/work3-full-thumb.webp",
+    title:"Spine", year:"2026",
+    medium:"Acrilic, pastă structurală și pigment auriu în relief pe MDF", medium_en:"Acrylic, structural paste, and gold pigment in relief on MDF",
+    size:"100 × 70 cm",
+    desc:"Un bărbat văzut din spate, desculț. De-a lungul șirei spinării urcă o creastă de aur, în relief. Pare o rană care se deschide, dar este ceea ce îl ține: coloana pe care și-a construit-o singur.",
+    desc_en:"A man seen from behind, barefoot. Along his back rises a ridge of gold, in relief. It looks like a wound opening, yet it is what holds him up: the spine he built for himself." },
+
+  { series:"B", full:"img/work5-full.jpg", thumb:"img/work5-full-thumb.webp",
+    title:"Thread", year:"2026",
+    medium:"Acrilic impasto pe MDF", medium_en:"Acrylic impasto on MDF",
+    size:"100 × 70 cm",
+    desc:"Corpul s-a făcut piatră, doar mâinile mai sunt vii. Un fir de aur le leagă și urcă până în palma ridicată. Nu știi dacă mâna oferă firul sau dacă firul o trage în sus: ofrandă sau captivitate.",
+    desc_en:"The body has turned to stone; only the hands are still alive. A gold thread binds them and rises into the lifted palm. You cannot tell whether the hand offers the thread or the thread pulls it upward: offering or captivity." },
+
+  { series:"B", solo:true, full:"img/work4-full.jpg", thumb:"img/work4-full-thumb.webp",
+    title:"Absence", year:"2026",
+    medium:"Acrilic și pastă structurală pe MDF", medium_en:"Acrylic and structural paste on MDF",
+    size:"100 × 70 cm",
+    desc:"Un scaun vechi, o haină, o pereche de pantofi: obiecte banale, devenite relicve. Figura se retrage în fundal, aproape invizibilă. Singura care rămâne vie este mâna, sprijinită pe spătarul scaunului.",
+    desc_en:"An old chair, a coat, a pair of shoes: ordinary objects turned into relics. The figure withdraws into the background, almost invisible. Only the hand stays alive, resting on the back of the chair." },
 ];
 
 /* ====== I18N ====== */
@@ -449,7 +472,7 @@ function renderGalleries(){
     works.forEach((w,i)=>{
       if(w.series!==key) return;
       const el=document.createElement('div');
-      el.className='work'+(w.wide?' wide':'');
+      el.className='work'+(w.wide?' wide':'')+(w.solo?' solo':'');
       el.tabIndex=0;
       el.setAttribute('role','button');
       el.setAttribute('aria-label', tr(w,'title'));
