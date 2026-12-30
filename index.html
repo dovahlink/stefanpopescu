@@ -90,12 +90,7 @@
     text-transform:uppercase;border:1px solid var(--gold);color:var(--gold-soft);
     transition:.3s;border-radius:2px}
   .btn:hover{background:var(--gold);color:#14100a}
-  .btn.ghost{border-color:var(--line);color:var(--ink)}
-  .btn.ghost:hover{border-color:var(--ink);background:transparent;color:#fff}
-  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
-    z-index:2;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
-    display:flex;flex-direction:column;align-items:center;gap:10px}
-  .scroll-hint i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);display:block}
+
 
   /* SECTION */
   section{padding:110px 0}
@@ -113,13 +108,11 @@
   .work-img{overflow:hidden;background:#0a0c0e;border:1px solid var(--line);border-radius:3px}
   .work-img img{width:100%;height:auto;transition:opacity .3s}
   .work:hover .work-img img{opacity:.88}
-  .work-cap{padding:18px 2px 0;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-  .work-cap h3{font-size:1.7rem;line-height:1.1}
+  .work-cap{padding:18px 2px 0}
+  .work-cap h3{font-size:1.55rem;line-height:1.15}
   .work-cap .meta{font-size:.84rem;color:var(--muted);letter-spacing:.03em;margin-top:6px;line-height:1.55}
   .work:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  .work-cap .plus{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
-    white-space:nowrap;opacity:.85}
 
   /* ABOUT */
   .about{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
@@ -194,7 +187,6 @@
     .hero .eyebrow{font-size:.64rem;letter-spacing:.2em}
     .hero-inner{grid-template-columns:1fr;gap:44px;padding-top:112px;padding-bottom:40px}
     .hero-art img{max-height:none;min-height:0}
-    .scroll-hint{display:none}
     .series + .series{margin-top:72px}
     .gallery{grid-template-columns:1fr}
     .work.solo{width:100%}
@@ -241,12 +233,10 @@
       <p data-en="Through painting and material interventions, I explore the tension between identity, bodily integrity and matter.">Prin pictură și intervenții materiale explorez tensiunea dintre identitate, integritate corporală și materie.</p>
       <div class="cta">
         <a href="#galerie" class="btn" data-en="View works">Vezi lucrările</a>
-        <a href="#contact" class="btn ghost" data-en="Contact">Contact</a>
       </div>
     </div>
     <button type="button" class="hero-art" onclick="openLb(0)"><img src="img/work-hungup-hero.webp" srcset="img/work-hungup-full-thumb.webp 713w, img/work-hungup-hero.webp 950w" sizes="(max-width:860px) calc(100vw - 56px), calc((100vh - 190px) * .594)" fetchpriority="high" width="950" height="1600" alt="Hung Up, autoportret" data-en-alt="Hung Up, self-portrait"></button>
   </div>
-  <a href="#galerie" class="scroll-hint" data-en="Discover">Descoperă<i></i></a>
 </div>
 
 <!-- GALLERY -->
@@ -283,8 +273,8 @@
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="sec-head">
-      <h2 data-en="Professional contact">Contact profesional</h2>
-      <p data-en="For exhibition proposals, curatorial collaborations, artistic representation and information about the works, you can contact me directly.">Pentru propuneri de expoziții, colaborări curatoriale, reprezentare artistică și informații despre lucrări, mă poți contacta direct.</p>
+      <h2 data-en="For galleries and curators">Pentru galerii și curatori</h2>
+      <p data-en="For exhibition proposals, curatorial collaborations, artistic representation and documentation of the works, the artist can be contacted directly.">Pentru propuneri de expoziții, colaborări curatoriale, reprezentare artistică și documentație despre lucrări, artistul poate fi contactat direct.</p>
     </div>
     <div class="contact-grid">
       <div class="cinfo">
@@ -295,9 +285,10 @@
       <form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="website" onsubmit="return sendMail(event)">
         <input type="hidden" name="form-name" value="contact">
         <p hidden><input type="text" name="website" tabindex="-1" autocomplete="off"></p>
-        <input type="text" name="nume" autocomplete="name" aria-label="Numele tău" data-en-aria-label="Your name" placeholder="Numele tău" data-en-placeholder="Your name" required>
+        <input type="text" name="nume" autocomplete="name" aria-label="Nume" data-en-aria-label="Name" placeholder="Nume" data-en-placeholder="Name" required>
+        <input type="text" name="institutie" autocomplete="organization" aria-label="Galerie sau instituție" data-en-aria-label="Gallery or institution" placeholder="Galerie sau instituție (opțional)" data-en-placeholder="Gallery or institution (optional)">
         <input type="email" name="email" autocomplete="email" aria-label="Email" placeholder="Email" data-en-placeholder="Email" required>
-        <textarea name="mesaj" aria-label="Mesajul tău" data-en-aria-label="Your message" placeholder="Mesajul tău" data-en-placeholder="Your message" required></textarea>
+        <textarea name="mesaj" aria-label="Mesaj" data-en-aria-label="Message" placeholder="Mesaj" data-en-placeholder="Message" required></textarea>
         <button type="submit" class="btn" style="cursor:pointer;background:none" data-en="Send message">Trimite mesajul</button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
@@ -394,26 +385,12 @@ const works = [
     desc:"Umărul are greutatea și relieful pietrei. O fisură coboară de la gât spre spate, iar mâna se strânge lângă ea, într-un gest de auto-liniștire. Materia s-a adunat strat cu strat în jurul unei răni, până a devenit o formă de vindecare.",
     desc_en:"The shoulder has the weight and relief of stone. A crack runs from the neck down the back, and the hand closes beside it in a gesture of self-soothing. Matter has gathered layer by layer around a wound, until it became a form of healing." },
 
-  { series:"B", full:"img/work3-full.jpg", thumb:"img/work3-full-thumb.webp",
-    title:"Spine", year:"2026",
-    medium:"Acrilic, pastă structurală și pigment auriu în relief pe MDF", medium_en:"Acrylic, structural paste, and gold pigment in relief on MDF",
-    size:"100 × 70 cm",
-    desc:"Un bărbat văzut din spate, desculț. De-a lungul șirei spinării urcă o creastă de aur, în relief. Pare o rană care se deschide, dar este ceea ce îl ține: coloana pe care și-a construit-o singur.",
-    desc_en:"A man seen from behind, barefoot. Along his back rises a ridge of gold, in relief. It looks like a wound opening, yet it is what holds him up: the spine he built for himself." },
-
-  { series:"B", full:"img/work5-full.jpg", thumb:"img/work5-full-thumb.webp",
+  { series:"B", solo:true, full:"img/work5-full.jpg", thumb:"img/work5-full-thumb.webp",
     title:"Thread", year:"2026",
     medium:"Acrilic impasto pe MDF", medium_en:"Acrylic impasto on MDF",
     size:"100 × 70 cm",
     desc:"Corpul s-a făcut piatră, doar mâinile mai sunt vii. Un fir de aur le leagă și urcă până în palma ridicată. Nu știi dacă mâna oferă firul sau dacă firul o trage în sus: ofrandă sau captivitate.",
     desc_en:"The body has turned to stone; only the hands are still alive. A gold thread binds them and rises into the lifted palm. You cannot tell whether the hand offers the thread or the thread pulls it upward: offering or captivity." },
-
-  { series:"B", solo:true, full:"img/work4-full.jpg", thumb:"img/work4-full-thumb.webp",
-    title:"Absence", year:"2026",
-    medium:"Acrilic și pastă structurală pe MDF", medium_en:"Acrylic and structural paste on MDF",
-    size:"100 × 70 cm",
-    desc:"Un scaun vechi, o haină, o pereche de pantofi: obiecte banale, devenite relicve. Figura se retrage în fundal, aproape invizibilă. Singura care rămâne vie este mâna, sprijinită pe spătarul scaunului.",
-    desc_en:"An old chair, a coat, a pair of shoes: ordinary objects turned into relics. The figure withdraws into the background, almost invisible. Only the hand stays alive, resting on the back of the chair." },
 ];
 
 /* ====== I18N ====== */
@@ -459,11 +436,10 @@ function applyStaticI18n(){
 }
 
 /* build galleries — one block per series, in array order */
-function metaText(w){ return [w.year, tr(w,'medium'), w.size].filter(Boolean).join(' · '); }
+function metaText(w){ return [tr(w,'medium'), w.size].filter(Boolean).join('<br>'); }
 function renderGalleries(){
   const root=document.getElementById('galleries');
   root.innerHTML='';
-  const detailLabel = lang==='en' ? 'View +' : 'Vezi +';
   Object.keys(series).forEach(key=>{
     const block=document.createElement('div');
     block.className='series';
@@ -481,8 +457,7 @@ function renderGalleries(){
       el.innerHTML=`
         <div class="work-img"><img alt="${tr(w,'title')}" loading="lazy" fetchpriority="low" src="${w.thumb}"></div>
         <div class="work-cap">
-          <div><h3>${tr(w,'title')}</h3><div class="meta">${metaText(w)}</div></div>
-          <span class="plus">${detailLabel}</span>
+          <h3><i>${tr(w,'title')}</i>, ${w.year}</h3><div class="meta">${metaText(w)}</div>
         </div>`;
       grid.appendChild(el);
     });
@@ -586,8 +561,8 @@ document.getElementById('yr').textContent=new Date().getFullYear();
    if the attribute is still there (detection off / local preview), fall back to the visitor's email app. */
 const FORM_MSG = {
   sending:["Se trimite…","Sending…"],
-  ok:["Mesajul a fost trimis. Mulțumesc!","Your message has been sent. Thank you!"],
-  err:["Mesajul nu a putut fi trimis. Scrie-mi la ","Your message could not be sent. Please write to "]
+  ok:["Mesajul a fost trimis. Vă mulțumim.","Your message has been sent. Thank you."],
+  err:["Mesajul nu a putut fi trimis. Adresa de email: ","Your message could not be sent. Email address: "]
 };
 async function submitForm(f){
   const st=document.getElementById('formStatus'), btn=f.querySelector('button'), i=lang==='en'?1:0;
@@ -608,7 +583,7 @@ function sendMail(e){
   if(!f.hasAttribute('data-netlify')){ submitForm(f); return false; }
   const to="stefanpopescu10@yahoo.com";
   const sub=encodeURIComponent("Mesaj de pe site — "+f.nume.value);
-  const body=encodeURIComponent(f.mesaj.value+"\n\n— "+f.nume.value+" ("+f.email.value+")");
+  const body=encodeURIComponent(f.mesaj.value+"\n\n— "+f.nume.value+(f.institutie.value?", "+f.institutie.value:"")+" ("+f.email.value+")");
   window.location.href=`mailto:${to}?subject=${sub}&body=${body}`;
   return false;
 }
