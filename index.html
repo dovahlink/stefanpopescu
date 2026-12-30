@@ -164,7 +164,7 @@
 <link rel="preload" as="image" href="img/work-hungup-hero.webp" imagesrcset="img/work-hungup-full-thumb.webp 713w, img/work-hungup-hero.webp 950w" imagesizes="(max-width:860px) calc(100vw - 56px), calc((100vh - 190px) * .594)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0b0d0f;
@@ -178,12 +178,12 @@
     --teal:#3d6f78;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:74px}
   body{
     background:var(--bg);color:var(--ink);
-    font-family:'Jost',sans-serif;font-weight:300;
+    font-family:'Jost',sans-serif;font-weight:400;
     line-height:1.7;-webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    overflow-x:hidden;font-variant-numeric:lining-nums;
   }
   h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:.01em}
   a{color:inherit;text-decoration:none}
@@ -200,15 +200,14 @@
   header.solid{border-bottom:1px solid var(--line)}
   nav{display:flex;align-items:center;justify-content:space-between;height:74px}
   .brand{font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
-  .brand b{color:var(--gold);font-weight:600}
   .nav-right{display:flex;align-items:center;gap:28px}
-  .navlinks{display:flex;gap:34px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
-  .navlinks a{color:var(--muted);transition:color .25s}
+  .navlinks{display:flex;gap:30px;font-size:.86rem;letter-spacing:.09em;text-transform:uppercase}
+  .navlinks a{padding:10px 0;color:#c8c4bb;transition:color .25s}
   .navlinks a:hover{color:var(--gold-soft)}
   .burger{display:none;font-size:1.5rem;background:none;border:0;color:var(--ink);cursor:pointer}
   .lang-switch{display:flex;gap:2px;border:1px solid var(--line);border-radius:20px;padding:3px;position:relative;z-index:70}
   .lang-btn{background:none;border:0;color:var(--muted);font-size:.72rem;letter-spacing:.1em;
-    padding:5px 13px;border-radius:16px;cursor:pointer;transition:.25s;font-family:'Jost',sans-serif}
+    padding:0 13px;height:32px;border-radius:16px;cursor:pointer;transition:.25s;font-family:'Jost',sans-serif}
   .lang-btn.active{background:var(--gold);color:#14100a}
   .lang-btn:hover:not(.active){color:var(--gold-soft)}
 
@@ -217,19 +216,17 @@
     background:radial-gradient(90% 90% at 78% 45%,#1a1c1e,var(--bg) 70%)}
   .hero-inner{position:relative;z-index:2;width:100%;padding-top:104px;padding-bottom:96px;
     display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}
-  .hero-art{justify-self:center;cursor:pointer;background:none;border:0;padding:0}
+  .hero-fig{justify-self:end}
+  .hero-art{display:block;cursor:pointer;background:none;border:0;padding:0}
+  .cap{font-size:.92rem;color:var(--muted);margin-top:12px}
   .hero-art img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 190px);min-height:380px;
-    border:1px solid var(--line);border-radius:3px}
+    border:1px solid var(--line)}
   .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;margin:.25em 0 .45em}
   .hero p{max-width:48ch;color:#d7d2c8;font-size:1.08rem}
   .hero p + p{margin-top:16px}
-  .cta{display:inline-flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:14px 30px;font-size:.78rem;letter-spacing:.18em;
-    text-transform:uppercase;border:1px solid var(--gold);color:var(--gold-soft);
-    transition:.3s;border-radius:2px}
-  .btn:hover{background:var(--gold);color:#14100a}
-  .btn.ghost{border-color:var(--line);color:var(--ink)}
-  .btn.ghost:hover{border-color:var(--ink);background:transparent;color:#fff}
+  .links{display:flex;gap:14px 34px;margin-top:34px;flex-wrap:wrap}
+  .link{color:var(--gold-soft);border-bottom:1px solid rgba(201,162,75,.55);padding:4px 0;transition:.25s}
+  .link:hover{color:#fff;border-color:#fff}
 
 
   /* SECTION */
@@ -241,74 +238,61 @@
   /* GALLERY */
   .series + .series{margin-top:96px}
   .series-head{font-size:clamp(1.7rem,3.4vw,2.3rem);padding-bottom:16px;margin-bottom:34px;border-bottom:1px solid var(--line)}
-  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 30px;align-items:start}
-  .work{cursor:pointer}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:72px 48px;align-items:start}
+  .work{display:block}
   .work.wide{grid-column:1/-1}
-  .work.solo{grid-column:1/-1;justify-self:center;width:calc(50% - 15px)}
-  .work-img{overflow:hidden;background:#0a0c0e;border:1px solid var(--line);border-radius:3px}
+  .work-img{overflow:hidden;background:#0a0c0e;border:1px solid var(--line)}
   .work-img img{width:100%;height:auto;transition:opacity .3s}
   .work:hover .work-img img{opacity:.88}
   .work-cap{padding:18px 2px 0}
-  .work-cap h3{font-size:1.55rem;line-height:1.15}
-  .work-cap .meta{font-size:.84rem;color:var(--muted);letter-spacing:.03em;margin-top:6px;line-height:1.55}
+  .work-cap h3{font-size:1.65rem;line-height:1.15}
+  .work-cap .meta{font-size:.95rem;color:#aeb2b3;margin-top:6px;line-height:1.55}
+  .work:hover h3 i,.list a:hover i{color:var(--gold-soft)}
   .work:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
+  /* LIST OF WORKS */
+  #index{padding-top:0}
+  .list{list-style:none}
+  .list a{display:grid;grid-template-columns:1.1fr 2.4fr auto auto;gap:28px;align-items:baseline;padding:15px 2px;border-bottom:1px solid var(--line)}
+  .list i{font-family:'Cormorant Garamond',serif;font-size:1.35rem;transition:color .25s}
+  .list span{font-size:.95rem;color:#aeb2b3}
+  .list-pdf{margin-top:30px}
+
   /* ABOUT */
-  .about{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
+  .about{display:grid;grid-template-columns:1fr 1.5fr;gap:80px;align-items:center}
   .about-img{position:relative}
   .about-img img{border-radius:3px;border:1px solid var(--line)}
-  .about-img .frame{position:absolute;inset:14px;border:1px solid rgba(201,162,75,.35);pointer-events:none}
   .about h2{font-size:clamp(2rem,4.5vw,3rem);margin:.2em 0 .5em}
-  .cinfo .mail{display:inline-block;font-family:'Cormorant Garamond',serif;font-size:clamp(1.45rem,3vw,1.9rem);color:var(--gold-soft);margin-bottom:26px;overflow-wrap:anywhere}
-  .cinfo .mail:hover{color:var(--gold)}
-  .cinfo .row{font-size:.9rem}
-  .about p{color:#c8c4bb;margin-bottom:16px}
+  .cinfo{max-width:460px;margin:0 auto}
+  .contact .sec-head{margin-bottom:44px}
+  .about p:not(.cap){color:#d7d2c8;margin-bottom:16px;max-width:60ch;font-size:1.05rem}
 
   /* CONTACT */
   .contact{background:var(--bg-soft);border-top:1px solid var(--line)}
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-  .cinfo h3{font-size:1.9rem;margin-bottom:18px}
   .cinfo .row{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
-  .cinfo .row .k{width:90px;color:var(--gold);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;flex-shrink:0}
+  .cinfo .row .k{width:110px;color:var(--muted);flex-shrink:0}
   .cinfo .row .v{color:var(--ink)}
-  form{display:flex;flex-direction:column;gap:14px}
-  input,textarea{background:var(--panel);border:1px solid var(--line);color:var(--ink);
-    padding:14px 16px;font-family:inherit;font-size:.95rem;border-radius:2px;transition:border .25s}
-  input:focus,textarea:focus{outline:none;border-color:var(--gold)}
-  textarea{resize:vertical;min-height:120px}
-  .form-status{color:var(--gold-soft);font-size:.95rem;min-height:1.7em}
-  .form-status a{text-decoration:underline}
 
-  footer{padding:46px 0;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+  footer{padding:46px 0;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
   footer .brand{font-size:1.1rem;margin-bottom:10px;color:var(--ink)}
   footer a{color:var(--gold-soft)}
 
   /* LIGHTBOX */
-  .lb{position:fixed;inset:0;z-index:100;background:rgba(5,6,8,.96);display:none;
+  .lb{position:fixed;inset:0;z-index:100;background:#08090b;display:none;
     opacity:0;transition:opacity .35s}
   .lb.open{display:block;opacity:1;overflow-y:auto}
-  .lb-inner{margin:0 auto;max-width:1150px;width:100%;padding:72px 74px 46px;
-    display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;align-content:center;min-height:100dvh}
-  .lb-main{align-self:start;position:sticky;top:72px}
-  .lb-main img{width:100%;max-height:calc(100dvh - 120px);object-fit:contain;border-radius:3px}
-  .lb-info .eyebrow{margin-bottom:14px;display:block}
-  .lb-info .lb-eyebrow{display:flex;justify-content:space-between;gap:12px}
-  .lb-count{color:var(--muted);letter-spacing:.2em}
-  .lb-info h3{font-size:2.6rem;line-height:1.05;margin-bottom:8px}
-  .lb-info .yr{color:var(--gold-soft);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:22px}
-  .lb-info .spec{border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
-  .lb-info .spec div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:9px 0;font-size:.9rem;border-bottom:1px solid var(--line)}
-  .lb-info .spec .k{color:var(--muted);flex-shrink:0}
-  .lb-info .spec div > span:last-child{text-align:right}
-  .lb-info .desc{color:#c8c4bb;margin:20px 0 24px;font-size:.98rem}
-  .lb-detail{margin-top:20px}
-  .lb-detail .eyebrow{font-size:.64rem;display:block;margin-bottom:10px}
-  .lb-thumbs{display:flex;gap:10px;flex-wrap:wrap}
-  .lb-thumbs img{width:74px;height:74px;object-fit:cover;border-radius:2px;
-    border:1px solid var(--line);cursor:pointer;opacity:.7;transition:.25s}
-  .lb-thumbs img:hover{opacity:1}
-  .lb-thumbs img.active{opacity:1;border-color:var(--gold)}
+  .lb-inner{margin:0 auto;max-width:1440px;width:100%;padding:40px 96px;
+    display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:center;align-content:center;min-height:100dvh}
+  .lb-main{display:flex;justify-content:center;width:100%;background:none;border:0;cursor:zoom-in}
+  .lb-main img{width:auto;max-height:calc(100dvh - 80px)}
+  .zoom{position:fixed;inset:0;z-index:110;background:#08090b;overflow:auto;display:none;cursor:zoom-out}
+  .zoom.open{display:block}
+  .zoom img{max-width:none;margin:0 auto}
+  .lb-count{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+  .lb-info h2{font-size:2.3rem;line-height:1.1;margin-bottom:12px}
+  .lb-info .meta{color:#aeb2b3;line-height:1.6}
+  .lb-info .desc{color:#e0dcd3;margin-top:24px;font-size:1.05rem}
   .lb-close{position:fixed;top:22px;right:26px;font-size:1.6rem;background:rgba(11,13,15,.6);border:0;
     color:var(--ink);cursor:pointer;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);transition:.3s;z-index:5}
   .lb-close:hover{border-color:var(--gold);color:var(--gold)}
@@ -321,19 +305,20 @@
       justify-content:center;align-items:center;gap:30px;font-size:1rem;transform:translateX(100%);
       transition:transform .4s;z-index:60}
     .navlinks.show{transform:translateX(0)}
-    .burger{display:block;z-index:70;width:32px;text-align:center}
-    .nav-right{gap:14px}
+    .burger{display:block;z-index:70;width:44px;height:44px;text-align:center}
+    .nav-right{gap:8px}
+    .lang-btn{padding:0 11px}
     .brand{font-size:1.02rem;letter-spacing:.1em}
     .hero .eyebrow{font-size:.64rem;letter-spacing:.2em}
     .hero-inner{grid-template-columns:1fr;gap:44px;padding-top:112px;padding-bottom:40px}
+    .hero-fig{justify-self:stretch}
     .hero-art img{max-height:none;min-height:0}
+    section{padding:84px 0}
+    .list a{grid-template-columns:1fr auto auto;gap:2px 14px}.list .m{grid-column:1/-1;grid-row:2}
     .series + .series{margin-top:72px}
-    .gallery{grid-template-columns:1fr}
-    .work.solo{width:100%}
+    .gallery{grid-template-columns:1fr;gap:56px}
     .about{grid-template-columns:1fr;gap:36px}
-    .contact-grid{grid-template-columns:1fr;gap:36px}
     .lb-inner{grid-template-columns:1fr;padding:70px 16px 112px;gap:22px;align-items:start;align-content:start}
-    .lb-main{position:static}
     .lb-main img{max-height:60vh}
     .lb-nav{width:46px;height:46px;top:auto;bottom:18px;transform:none}.lb-prev{left:16px}.lb-next{right:16px}
     .lb::after{content:"";position:fixed;left:0;right:0;bottom:0;height:82px;background:#050608;border-top:1px solid var(--line);z-index:4}
@@ -371,12 +356,12 @@
       <h1 data-en="The Body in Transformation">Corpul în transformare</h1>
       <p data-en="In my work, the human body becomes an unstable structure, subject to deformation, fragmentation and impossible anatomical transformations.">În lucrările mele, corpul uman devine o structură instabilă, supusă deformării, fragmentării și unor transformări anatomice imposibile.</p>
       <p data-en="Through painting and material interventions, I explore the tension between identity, bodily integrity and matter.">Prin pictură și intervenții materiale explorez tensiunea dintre identitate, integritate corporală și materie.</p>
-      <div class="cta">
-        <a href="#galerie" class="btn" data-en="View works">Vezi lucrările</a>
-        <a href="portofoliu/stefan-popescu-portofoliu-ro.pdf" class="btn ghost" data-pdf target="_blank" rel="noopener" data-en="Portfolio (PDF)">Portofoliu (PDF)</a>
+      <div class="links">
+        <a href="#galerie" class="link" data-en="Works">Lucrări</a>
+        <a href="portofoliu/stefan-popescu-portofoliu-ro.pdf" class="link" data-pdf target="_blank" rel="noopener" data-en="Portfolio (PDF)">Portofoliu (PDF)</a>
       </div>
     </div>
-    <button type="button" class="hero-art" onclick="openLb(0)"><img src="img/work-hungup-hero.webp" srcset="img/work-hungup-full-thumb.webp 713w, img/work-hungup-hero.webp 950w" sizes="(max-width:860px) calc(100vw - 56px), calc((100vh - 190px) * .594)" fetchpriority="high" width="950" height="1600" alt="Hung Up, autoportret" data-en-alt="Hung Up, self-portrait"></button>
+    <figure class="hero-fig"><button type="button" class="hero-art" onclick="openLb(0)"><img src="img/work-hungup-hero.webp" srcset="img/work-hungup-full-thumb.webp 713w, img/work-hungup-hero.webp 950w" sizes="(max-width:860px) calc(100vw - 56px), calc((100vh - 190px) * .594)" fetchpriority="high" width="950" height="1600" alt="Hung Up, autoportret" data-en-alt="Hung Up, self-portrait"></button><figcaption class="cap"><i>Hung Up</i>, 2026</figcaption></figure>
   </div>
 </div>
 
@@ -391,13 +376,22 @@
   </div>
 </section>
 
+<!-- LIST OF WORKS -->
+<section id="index">
+  <div class="wrap">
+    <h2 class="series-head" style="margin-bottom:6px" data-en="List of works">Lista lucrărilor</h2>
+    <ul class="list" id="list"></ul>
+    <p class="list-pdf"><a href="portofoliu/stefan-popescu-portofoliu-ro.pdf" class="link" data-pdf target="_blank" rel="noopener" data-en="Portfolio (PDF)">Portofoliu (PDF)</a></p>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section id="despre">
   <div class="wrap">
     <div class="about">
       <div class="about-img">
         <img src="img/work-punctfix-full-thumb.webp" width="707" height="1200" fetchpriority="low" alt="Fixed Point, autoportret" data-en-alt="Fixed Point, self-portrait" loading="lazy">
-        <span class="frame"></span>
+        <p class="cap"><i>Fixed Point</i>, 2026</p>
       </div>
       <div>
         <h2 data-en="About the artist">Despre artist</h2>
@@ -417,21 +411,10 @@
       <h2 data-en="Contact">Contact</h2>
       <p data-en="Exhibitions, collaborations, representation and information about the works.">Expoziții, colaborări, reprezentare și informații despre lucrări.</p>
     </div>
-    <div class="contact-grid">
-      <div class="cinfo">
-        <a class="mail" href="mailto:stefanpopescu10@yahoo.com">stefanpopescu10@yahoo.com</a>
-        <div class="row"><span class="k" data-en="Phone">Telefon</span><span class="v"><a href="tel:+40770253879">0770 253 879</a></span></div>
+    <div class="cinfo">
+        <div class="row"><span class="k">Email</span><span class="v"><a class="link" href="mailto:stefanpopescu10@yahoo.com">stefanpopescu10@yahoo.com</a></span></div>
+        <div class="row"><span class="k" data-en="Phone">Telefon</span><span class="v"><a href="tel:+40770253879">+40 770 253 879</a></span></div>
         <div class="row"><span class="k">Instagram</span><span class="v"><a href="https://instagram.com/stefanpopescu.art" target="_blank" rel="noopener">@stefanpopescu.art</a></span></div>
-      </div>
-      <form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="website" onsubmit="return sendMail(event)">
-        <input type="hidden" name="form-name" value="contact">
-        <p hidden><input type="text" name="website" tabindex="-1" autocomplete="off"></p>
-        <input type="text" name="nume" autocomplete="name" aria-label="Nume" data-en-aria-label="Name" placeholder="Nume" data-en-placeholder="Name" required>
-        <input type="email" name="email" autocomplete="email" aria-label="Email" placeholder="Email" data-en-placeholder="Email" required>
-        <textarea name="mesaj" aria-label="Mesaj" data-en-aria-label="Message" placeholder="Mesaj" data-en-placeholder="Message" required></textarea>
-        <button type="submit" class="btn" style="cursor:pointer;background:none" data-en="Send message">Trimite mesajul</button>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-      </form>
     </div>
   </div>
 </section>
@@ -440,33 +423,25 @@
   <div class="wrap">
     <div class="brand" style="letter-spacing:.18em">ȘTEFAN POPESCU</div>
     <p>&copy; <span id="yr"></span> Ștefan Popescu. <span data-en="All works are protected by copyright.">Toate lucrările sunt protejate prin drepturi de autor.</span></p>
-    <p style="margin-top:6px;opacity:.7" data-en="Contemporary figurative painting">Pictură figurativă contemporană</p>
   </div>
 </footer>
 
 <!-- LIGHTBOX -->
-<div class="lb" id="lb">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
   <button class="lb-close" onclick="closeLb()" aria-label="Închide" data-en-aria-label="Close">&times;</button>
   <button class="lb-nav lb-prev" onclick="stepLb(-1)" aria-label="Lucrarea anterioară" data-en-aria-label="Previous work">&#8249;</button>
   <button class="lb-nav lb-next" onclick="stepLb(1)" aria-label="Lucrarea următoare" data-en-aria-label="Next work">&#8250;</button>
   <div class="lb-inner">
-    <div class="lb-main"><img id="lbImg" src="" alt=""></div>
+    <button type="button" class="lb-main" id="lbMain" aria-label="Mărește imaginea" data-en-aria-label="Enlarge image"><img id="lbImg" src="" alt=""></button>
     <div class="lb-info">
-      <span class="eyebrow lb-eyebrow"><span id="lbColl">Lucrare</span><span class="lb-count" id="lbCount"></span></span>
-      <h3 id="lbTitle"></h3>
-      <div class="yr" id="lbYear"></div>
+      <p class="lb-count" id="lbCount"></p>
+      <h2 id="lbTitle"></h2>
+      <p class="meta" id="lbMeta"></p>
       <p class="desc" id="lbDesc"></p>
-      <div class="spec">
-        <div id="lbMediumRow"><span class="k" data-en="Medium">Tehnică</span><span id="lbMedium"></span></div>
-        <div id="lbSizeRow"><span class="k" data-en="Dimensions">Dimensiuni</span><span id="lbSize"></span></div>
-      </div>
-      <div class="lb-detail" id="lbDetailWrap">
-        <span class="eyebrow" data-en="View in detail">Vezi în detaliu</span>
-        <div class="lb-thumbs" id="lbThumbs"></div>
-      </div>
     </div>
   </div>
 </div>
+<div class="zoom" id="zoom"><img id="zoomImg" alt=""></div>
 
 <script>
 /* ====== GALERII ====== */
@@ -474,7 +449,7 @@ const series = {
   A:{ name:"Transformări corporale", name_en:"Bodily Transformations" },
   B:{ name:"Corp și materie", name_en:"Body and Matter" }
 };
-/* ====== LUCRĂRI (editabile) — în ordinea afișării; "wide" = lucrare orizontală, pe toată lățimea; "solo" = ultima din serie, centrată ====== */
+/* ====== LUCRĂRI (editabile) — în ordinea afișării; "wide" = lucrare orizontală, pe toată lățimea ====== */
 const works = [
   { slug:"hung-up", series:"A", full:"img/work-hungup-full.jpg", thumb:"img/work-hungup-full-thumb.webp",
     title:"Hung Up", year:"2026",
@@ -527,7 +502,7 @@ const works = [
 ];
 
 /* ====== I18N ====== */
-let lang = (function(){ const u=new URLSearchParams(location.search).get('lang'); if(u==='ro'||u==='en') return u; try{ return localStorage.getItem('spLang') || 'ro'; }catch(e){ return 'ro'; } })();
+let lang = (function(){ const u=new URLSearchParams(location.search).get('lang'); if(u==='ro'||u==='en') return u; try{ const s=localStorage.getItem('spLang'); if(s) return s; }catch(e){} return /^(ro|mo)\b/i.test(navigator.language||'') ? 'ro' : 'en'; })();
 const TITLE_RO = "Ștefan Popescu — Pictură figurativă contemporană";
 const TITLE_EN = "Ștefan Popescu — Contemporary Figurative Painting";
 const DESC_RO = "Ștefan Popescu, pictor. Pictură figurativă și tehnică mixtă: corpul uman ca structură instabilă, între identitate, integritate corporală și materie.";
@@ -581,15 +556,11 @@ function renderGalleries(){
     const grid=block.querySelector('.gallery');
     works.forEach((w,i)=>{
       if(w.series!==key) return;
-      const el=document.createElement('div');
-      el.className='work'+(w.wide?' wide':'')+(w.solo?' solo':'');
-      el.tabIndex=0;
-      el.setAttribute('role','button');
-      el.setAttribute('aria-label', tr(w,'title'));
-      el.onclick=()=>openLb(i);
-      el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openLb(i); } };
+      const el=document.createElement('a');
+      el.className='work'+(w.wide?' wide':'');
+      el.href='#'+w.slug; el.dataset.i=i;
       el.innerHTML=`
-        <div class="work-img"><img alt="${tr(w,'title')}" loading="lazy" fetchpriority="low" src="${w.thumb}"></div>
+        <div class="work-img"><img alt="${tr(w,'title')}" width="${w.wide?1600:1100}" height="${w.wide?1158:1600}" loading="lazy" fetchpriority="low" src="${w.thumb}"></div>
         <div class="work-cap">
           <h3><i>${tr(w,'title')}</i>, ${w.year}</h3><div class="meta">${metaText(w)}</div>
         </div>`;
@@ -597,38 +568,25 @@ function renderGalleries(){
     });
     root.appendChild(block);
   });
+  document.getElementById('list').innerHTML=works.map((w,i)=>`<li><a href="#${w.slug}" data-i="${i}"><i>${tr(w,'title')}</i><span class="m">${tr(w,'medium')}</span><span>${w.size}</span><span>${w.year}</span></a></li>`).join('');
 }
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-i]');
+  if(a && !e.ctrlKey && !e.metaKey && !e.shiftKey){ e.preventDefault(); openLb(+a.dataset.i); }
+});
 
 /* lightbox */
 let cur=0;
 function showLb(i){
   cur=i; const w=works[i];
-  document.getElementById('lbColl').textContent=tr(series[w.series],'name');
-  document.getElementById('lbTitle').textContent=tr(w,'title');
-  document.getElementById('lbYear').textContent=w.year;
+  document.getElementById('lbTitle').innerHTML=`<i>${tr(w,'title')}</i>, ${w.year}`;
+  document.getElementById('lbMeta').innerHTML=metaText(w);
   document.getElementById('lbDesc').textContent=tr(w,'desc');
-  document.getElementById('lbMedium').textContent=tr(w,'medium');
-  document.getElementById('lbSize').textContent=w.size;
-  document.getElementById('lbMediumRow').style.display = w.medium ? '' : 'none';
-  document.getElementById('lbSizeRow').style.display = w.size ? '' : 'none';
-  const fullLabel = lang==='en' ? 'Full piece' : 'Lucrarea completă';
-  const detailLabel = lang==='en' ? 'Detail' : 'Detaliu';
-  const views=[{src:w.full,thumb:w.thumb,label:fullLabel}]
-    .concat((w.details||[]).map(d=>({src:`img/${d}.jpg`,thumb:`img/${d}-thumb.jpg`,label:detailLabel})));
-  const strip=document.getElementById('lbThumbs'); strip.innerHTML="";
-  views.forEach((v,idx)=>{
-    const im=document.createElement('img');
-    im.src=v.thumb; im.alt=v.label; im.title=v.label; im.loading="lazy";
-    im.onclick=()=>{lbShow(v.src);[...strip.children].forEach(c=>c.classList.remove('active'));im.classList.add('active');};
-    if(idx===0)im.classList.add('active');
-    strip.appendChild(im);
-  });
-  /* hide the "view in detail" strip when there is only the full piece */
-  document.getElementById('lbDetailWrap').style.display = views.length>1 ? '' : 'none';
-  document.getElementById('lbCount').textContent = (i+1)+' / '+works.length;
+  document.getElementById('lbCount').textContent=(i+1)+' / '+works.length;
   const lbImg=document.getElementById('lbImg');
-  lbImg.alt=tr(w,'title');
-  lbShow(w.full);
+  lbImg.src=w.full; lbImg.alt=tr(w,'title');
+  new Image().src=works[(i+1)%works.length].full;
+  closeZoom();
   const lb=document.getElementById('lb');
   const wasOpen=lb.classList.contains('open');
   lb.classList.add('open');
@@ -637,8 +595,20 @@ function showLb(i){
   if(!wasOpen){ lastFocus=document.activeElement; document.querySelector('.lb-close').focus({preventScroll:true}); }
 }
 let lastFocus=null;
-function lbShow(src){document.getElementById('lbImg').src=src;}
+/* zoom: textura se vede la dimensiunea fotografiei */
+function closeZoom(){ document.getElementById('zoom').classList.remove('open'); }
+function openZoom(e){
+  const w=works[cur], src=document.getElementById('lbImg'), r=src.getBoundingClientRect(), z=document.getElementById('zoom'), im=document.getElementById('zoomImg');
+  if(!src.naturalWidth) return; /* imaginea încă se încarcă */
+  const fx=e.clientX?(e.clientX-r.left)/r.width:.5, fy=e.clientY?(e.clientY-r.top)/r.height:.35;
+  const W=Math.round(Math.max(src.naturalWidth, r.width*1.8)), H=Math.round(W*src.naturalHeight/src.naturalWidth);
+  im.src=w.full; im.style.width=W+'px'; im.style.height=H+'px'; z.classList.add('open');
+  z.scrollLeft=fx*W-innerWidth/2; z.scrollTop=fy*H-innerHeight/2;
+}
+document.getElementById('lbMain').onclick=openZoom;
+document.getElementById('zoom').onclick=closeZoom;
 function hideLb(){
+  closeZoom();
   document.getElementById('lb').classList.remove('open');
   document.body.style.overflow='';
   if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
@@ -654,7 +624,12 @@ addEventListener('popstate',route);
 document.getElementById('lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.classList.contains('lb-inner'))closeLb();});
 document.addEventListener('keydown',e=>{
   if(!document.getElementById('lb').classList.contains('open'))return;
-  if(e.key==='Escape')closeLb();
+  if(e.key==='Escape'){ document.getElementById('zoom').classList.contains('open') ? closeZoom() : closeLb(); }
+  if(e.key==='Tab'){
+    const f=[...document.querySelectorAll('#lb button')], a=document.activeElement;
+    if(e.shiftKey && a===f[0]){ e.preventDefault(); f[f.length-1].focus(); }
+    else if(!e.shiftKey && a===f[f.length-1]){ e.preventDefault(); f[0].focus(); }
+  }
   if(e.key==='ArrowRight')stepLb(1);
   if(e.key==='ArrowLeft')stepLb(-1);
 });
@@ -698,37 +673,6 @@ function closeNav(){
   document.body.style.overflow='';
 }
 document.getElementById('yr').textContent=new Date().getFullYear();
-
-/* contact form — Netlify Forms. Netlify removes data-netlify when form detection is on;
-   if the attribute is still there (detection off / local preview), fall back to the visitor's email app. */
-const FORM_MSG = {
-  sending:["Se trimite…","Sending…"],
-  ok:["Mesajul a fost trimis. Vă mulțumim.","Your message has been sent. Thank you."],
-  err:["Mesajul nu a putut fi trimis. Adresa de email: ","Your message could not be sent. Email address: "]
-};
-async function submitForm(f){
-  const st=document.getElementById('formStatus'), btn=f.querySelector('button'), i=lang==='en'?1:0;
-  st.textContent=FORM_MSG.sending[i]; btn.disabled=true;
-  try{
-    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
-    if(!r.ok) throw new Error(r.status);
-    st.textContent=FORM_MSG.ok[i]; f.reset();
-  }catch(e){
-    st.textContent=FORM_MSG.err[i];
-    const a=document.createElement('a'); a.href='mailto:stefanpopescu10@yahoo.com'; a.textContent='stefanpopescu10@yahoo.com'; st.appendChild(a);
-  }
-  btn.disabled=false;
-}
-function sendMail(e){
-  e.preventDefault();
-  const f=e.target;
-  if(!f.hasAttribute('data-netlify')){ submitForm(f); return false; }
-  const to="stefanpopescu10@yahoo.com";
-  const sub=encodeURIComponent("Mesaj de pe site — "+f.nume.value);
-  const body=encodeURIComponent(f.mesaj.value+"\n\n— "+f.nume.value+" ("+f.email.value+")");
-  window.location.href=`mailto:${to}?subject=${sub}&body=${body}`;
-  return false;
-}
 
 /* init */
 applyStaticI18n();
