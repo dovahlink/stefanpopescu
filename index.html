@@ -236,8 +236,7 @@
   .sec-head p{color:var(--muted)}
 
   /* GALLERY */
-  .series + .series{margin-top:96px}
-  .series-head{font-size:clamp(1.7rem,3.4vw,2.3rem);padding-bottom:16px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+  .sub-head{font-size:clamp(1.7rem,3.4vw,2.3rem);padding-bottom:16px;margin-bottom:34px;border-bottom:1px solid var(--line)}
   .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:72px 48px;align-items:start}
   .work{display:block}
   .work.wide{grid-column:1/-1}
@@ -315,7 +314,6 @@
     .hero-art img{max-height:none;min-height:0}
     section{padding:84px 0}
     .list a{grid-template-columns:1fr auto auto;gap:2px 14px}.list .m{grid-column:1/-1;grid-row:2}
-    .series + .series{margin-top:72px}
     .gallery{grid-template-columns:1fr;gap:56px}
     .about{grid-template-columns:1fr;gap:36px}
     .lb-inner{grid-template-columns:1fr;padding:70px 16px 112px;gap:22px;align-items:start;align-content:start}
@@ -379,7 +377,7 @@
 <!-- LIST OF WORKS -->
 <section id="index">
   <div class="wrap">
-    <h2 class="series-head" style="margin-bottom:6px" data-en="List of works">Lista lucrărilor</h2>
+    <h2 class="sub-head" style="margin-bottom:6px" data-en="List of works">Lista lucrărilor</h2>
     <ul class="list" id="list"></ul>
     <p class="list-pdf"><a href="portofoliu/stefan-popescu-portofoliu-ro.pdf" class="link" data-pdf target="_blank" rel="noopener" data-en="Portfolio (PDF)">Portofoliu (PDF)</a></p>
   </div>
@@ -445,55 +443,51 @@
 
 <script>
 /* ====== GALERII ====== */
-const series = {
-  A:{ name:"Transformări corporale", name_en:"Bodily Transformations" },
-  B:{ name:"Corp și materie", name_en:"Body and Matter" }
-};
 /* ====== LUCRĂRI (editabile) — în ordinea afișării; "wide" = lucrare orizontală, pe toată lățimea ====== */
 const works = [
-  { slug:"hung-up", series:"A", full:"img/work-hungup-full.jpg", thumb:"img/work-hungup-full-thumb.webp",
+  { slug:"hung-up", full:"img/work-hungup-full.jpg", thumb:"img/work-hungup-full-thumb.webp",
     title:"Hung Up", year:"2026",
     medium:"Tehnică mixtă: culori acrilice, pastă de modelaj și lac acrilic pe MDF", medium_en:"Mixed media: acrylic colors, modeling paste, and acrylic varnish on MDF",
     size:"100 × 70 cm",
     desc:"Autoportret. Corpul e redus la un înveliș gol, suspendat ca un veșmânt, în timp ce chipul rămâne viu și lucid. Încă privește, încă are piele, încă are demnitate, dar atârnă ca un lucru.",
     desc_en:"Self-portrait. The body is reduced to an empty shell, hung like a garment, while the face stays alive and lucid. It still watches, still has skin, still has dignity, yet it hangs like a thing." },
 
-  { slug:"fixed-point", series:"A", full:"img/work-punctfix-full.jpg", thumb:"img/work-punctfix-full-thumb.webp",
+  { slug:"fixed-point", full:"img/work-punctfix-full.jpg", thumb:"img/work-punctfix-full-thumb.webp",
     title:"Fixed Point", year:"2026",
     medium:"Tehnică mixtă: culori acrilice, pastă de modelaj, lac acrilic și cui metalic pe MDF", medium_en:"Mixed media: acrylic colors, modeling paste, acrylic varnish, and metal nail on MDF",
     size:"100 × 70 cm",
     desc:"Autoportret. Pielea este trasă spre un singur punct, iar toracele se deformează în jurul lui. Corpul devine locul confruntării dintre suferință, rezistență și propria identitate.",
     desc_en:"Self-portrait. The skin is pulled toward a single point, and the torso deforms around it. The body becomes the site of a confrontation between suffering, resistance and one's own identity." },
 
-  { slug:"negative-pressure", series:"A", wide:true, full:"img/work-presiune-full.jpg", thumb:"img/work-presiune-full-thumb.webp",
+  { slug:"negative-pressure", wide:true, full:"img/work-presiune-full.jpg", thumb:"img/work-presiune-full-thumb.webp",
     title:"Negative Pressure", year:"2026",
     medium:"Tehnică mixtă: acrilice, pastă de modelaj și lac acrilic pe MDF", medium_en:"Mixed media: acrylics, modeling paste, and acrylic varnish on MDF",
     size:"70 × 100 cm",
     desc:"Autoportret. Timpul exercită asupra corpului o presiune tăcută și continuă, îi deformează materia și îi modifică limitele. Corpul se transformă, în timp ce chipul păstrează conștiința propriei identități.",
     desc_en:"Self-portrait. Time exerts a silent, continuous pressure on the body, deforming its matter and altering its limits. The body transforms, while the face keeps the awareness of its own identity." },
 
-  { slug:"still-mine", series:"A", full:"img/work-ghemuit-full.jpg", thumb:"img/work-ghemuit-full-thumb.webp",
+  { slug:"still-mine", full:"img/work-ghemuit-full.jpg", thumb:"img/work-ghemuit-full-thumb.webp",
     title:"Still Mine", year:"2026",
     medium:"Tehnică mixtă: culori acrilice, pastă de modelaj și lac acrilic pe MDF", medium_en:"Mixed media: acrylic colors, modeling paste, and acrylic varnish on MDF",
     size:"100 × 70 cm",
     desc:"Corpul se strânge în jurul propriului centru. Un braț și un picior au trecut deja în mineral, restul rămâne carne. Dintre genunchi, un singur ochi continuă să privească.",
     desc_en:"The body closes in around its own centre. One arm and one leg have already turned mineral; the rest remains flesh. Between the knees, a single eye keeps watching." },
 
-  { slug:"the-weight-of-silence", series:"A", full:"img/work-tacerii-full.jpg", thumb:"img/work-tacerii-full-thumb.webp",
+  { slug:"the-weight-of-silence", full:"img/work-tacerii-full.jpg", thumb:"img/work-tacerii-full-thumb.webp",
     title:"The Weight of Silence", year:"2026",
     medium:"Acrilic pe MDF, cu intervenție de basorelief realizată din pastă minerală cu praf de marmură", medium_en:"Acrylic on MDF, with bas-relief intervention in mineral paste and marble dust",
     size:"100 × 70 cm",
     desc:"Tăcerea capătă consistența unei materii: o greutate interioară care comprimă corpul și îi modifică limitele. Între abandon și supraviețuire, ființa rămâne suspendată într-o confruntare tăcută cu propria condiție.",
     desc_en:"Silence takes on the consistency of matter: an inner weight that compresses the body and alters its limits. Between surrender and survival, the being remains suspended in a silent confrontation with its own condition." },
 
-  { slug:"suspended", series:"B", full:"img/hero-picioare-full.jpg", thumb:"img/hero-picioare-full-thumb.webp",
+  { slug:"suspended", full:"img/hero-picioare-full.jpg", thumb:"img/hero-picioare-full-thumb.webp",
     title:"Suspended", year:"2026",
     medium:"Acrilic pe MDF, cu intervenție de basorelief realizată din pastă minerală cu praf de marmură", medium_en:"Acrylic on MDF, with bas-relief intervention in mineral paste and marble dust",
     size:"100 × 70 cm",
     desc:"Un picior mineralizat, fisurat până în pământ; celălalt, viu, desprins de sol. Un interval instabil în care nimic nu este definitiv pierdut, dar nici pe deplin recuperat. Materia și viața împart aceeași incertitudine.",
     desc_en:"One leg mineralised, cracked down into the ground; the other alive, lifted off the floor. An unstable interval in which nothing is definitively lost, yet nothing is fully recovered. Matter and life share the same uncertainty." },
 
-  { slug:"suture", series:"B", full:"img/work9-full.jpg", thumb:"img/work9-full-thumb.webp",
+  { slug:"suture", full:"img/work9-full.jpg", thumb:"img/work9-full-thumb.webp",
     title:"Suture", year:"2026",
     medium:"Acrilic pe MDF, cu intervenție de basorelief din pastă minerală cu praf de marmură", medium_en:"Acrylic on MDF, with bas-relief intervention in mineral paste and marble dust",
     size:"100 × 70 cm",
@@ -544,18 +538,14 @@ function applyStaticI18n(){
   document.querySelectorAll('.lang-btn').forEach(b=> b.classList.toggle('active', b.dataset.lang===lang));
 }
 
-/* build galleries — one block per series, in array order */
+/* galeria: toate lucrările, în ordinea din works */
 function metaText(w){ return [tr(w,'medium'), w.size].filter(Boolean).join('<br>'); }
 function renderGalleries(){
   const root=document.getElementById('galleries');
   root.innerHTML='';
-  Object.keys(series).forEach(key=>{
-    const block=document.createElement('div');
-    block.className='series';
-    block.innerHTML=`<h3 class="series-head">${tr(series[key],'name')}</h3><div class="gallery"></div>`;
-    const grid=block.querySelector('.gallery');
-    works.forEach((w,i)=>{
-      if(w.series!==key) return;
+  const grid=document.createElement('div');
+  grid.className='gallery';
+  works.forEach((w,i)=>{
       const el=document.createElement('a');
       el.className='work'+(w.wide?' wide':'');
       el.href='#'+w.slug; el.dataset.i=i;
@@ -566,8 +556,7 @@ function renderGalleries(){
         </div>`;
       grid.appendChild(el);
     });
-    root.appendChild(block);
-  });
+  root.appendChild(grid);
   document.getElementById('list').innerHTML=works.map((w,i)=>`<li><a href="#${w.slug}" data-i="${i}"><i>${tr(w,'title')}</i><span class="m">${tr(w,'medium')}</span><span>${w.size}</span><span>${w.year}</span></a></li>`).join('');
 }
 document.addEventListener('click',e=>{
@@ -617,7 +606,7 @@ function hideLb(){
 const lbUrl=s=>location.pathname+location.search+(s?'#'+s:'');
 const lbOpen=()=>document.getElementById('lb').classList.contains('open');
 function openLb(i){ if(!lbOpen()) history.pushState({lb:1},'',lbUrl(works[i].slug)); else history.replaceState(history.state,'',lbUrl(works[i].slug)); showLb(i); }
-function closeLb(){ if(history.state&&history.state.lb) history.back(); else { history.replaceState(null,'',lbUrl('')); hideLb(); } }
+function closeLb(){ if(!lbOpen()) return; hideLb(); if(history.state&&history.state.lb) history.back(); else history.replaceState(null,'',lbUrl('')); }
 function stepLb(d){ openLb((cur+d+works.length)%works.length); }
 function route(){ const i=works.findIndex(w=>'#'+w.slug===location.hash); if(i>=0) showLb(i); else if(lbOpen()) hideLb(); }
 addEventListener('popstate',route);
