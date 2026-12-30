@@ -161,7 +161,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" as="image" href="img/work-hungup-hero.webp" imagesrcset="img/work-hungup-full-thumb.webp 713w, img/work-hungup-hero.webp 950w" imagesizes="(max-width:860px) calc(100vw - 56px), calc((100vh - 190px) * .594)" fetchpriority="high">
+<link rel="preload" as="image" href="img/work-hungup-full-thumb.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
@@ -212,16 +212,11 @@
   .lang-btn:hover:not(.active){color:var(--gold-soft)}
 
   /* HERO */
-  .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;
-    background:radial-gradient(90% 90% at 78% 45%,#1a1c1e,var(--bg) 70%)}
-  .hero-inner{position:relative;z-index:2;width:100%;padding-top:104px;padding-bottom:96px;
-    display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}
-  .hero-fig{justify-self:end}
-  .hero-art{display:block;cursor:pointer;background:none;border:0;padding:0}
-  .cap{font-size:.92rem;color:var(--muted);margin-top:12px}
-  .hero-art img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 190px);min-height:380px;
-    border:1px solid var(--line)}
-  .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;margin:.25em 0 .45em}
+  .hero{background:linear-gradient(to bottom,transparent 40%,var(--bg)),radial-gradient(90% 120% at 78% 10%,#1a1c1e,var(--bg) 70%)}
+  .hero-inner{padding-top:136px;padding-bottom:56px;display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:end}
+  #galerie{padding-top:0}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;margin:.25em 0 0}
   .hero p{max-width:48ch;color:#d7d2c8;font-size:1.08rem}
   .hero p + p{margin-top:16px}
   .links{display:flex;gap:14px 34px;margin-top:34px;flex-wrap:wrap}
@@ -259,13 +254,11 @@
   .list-pdf{margin-top:30px}
 
   /* ABOUT */
-  .about{display:grid;grid-template-columns:1fr 1.5fr;gap:80px;align-items:center}
-  .about-img{position:relative}
-  .about-img img{border-radius:3px;border:1px solid var(--line)}
-  .about h2{font-size:clamp(2rem,4.5vw,3rem);margin:.2em 0 .5em}
+  .about{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:start}
+  .about h2{font-size:clamp(2rem,4.5vw,3rem);margin:0;line-height:1.1}
   .cinfo{max-width:460px;margin:0 auto}
   .contact .sec-head{margin-bottom:44px}
-  .about p:not(.cap){color:#d7d2c8;margin-bottom:16px;max-width:60ch;font-size:1.05rem}
+  .about p{color:#d7d2c8;margin-bottom:16px;max-width:60ch;font-size:1.05rem}
 
   /* CONTACT */
   .contact{background:var(--bg-soft);border-top:1px solid var(--line)}
@@ -309,13 +302,12 @@
     .lang-btn{padding:0 11px}
     .brand{font-size:1.02rem;letter-spacing:.1em}
     .hero .eyebrow{font-size:.64rem;letter-spacing:.2em}
-    .hero-inner{grid-template-columns:1fr;gap:44px;padding-top:112px;padding-bottom:40px}
-    .hero-fig{justify-self:stretch}
-    .hero-art img{max-height:none;min-height:0}
+    .hero-inner{grid-template-columns:1fr;gap:26px;padding-top:112px;padding-bottom:36px}
     section{padding:84px 0}
+    #galerie{padding-top:0}
     .list a{grid-template-columns:1fr auto auto;gap:2px 14px}.list .m{grid-column:1/-1;grid-row:2}
     .gallery{grid-template-columns:1fr;gap:56px}
-    .about{grid-template-columns:1fr;gap:36px}
+    .about{grid-template-columns:1fr;gap:24px}
     .lb-inner{grid-template-columns:1fr;padding:70px 16px 112px;gap:22px;align-items:start;align-content:start}
     .lb-main img{max-height:60vh}
     .lb-nav{width:46px;height:46px;top:auto;bottom:18px;transform:none}.lb-prev{left:16px}.lb-next{right:16px}
@@ -352,23 +344,21 @@
     <div>
       <span class="eyebrow" data-en="&#536;tefan Popescu &middot; Contemporary figurative painting">Ștefan Popescu &middot; Pictură figurativă contemporană</span>
       <h1 data-en="The Body in Transformation">Corpul în transformare</h1>
+    </div>
+    <div>
       <p data-en="In my work, the human body becomes an unstable structure, subject to deformation, fragmentation and impossible anatomical transformations.">În lucrările mele, corpul uman devine o structură instabilă, supusă deformării, fragmentării și unor transformări anatomice imposibile.</p>
       <p data-en="Through painting and material interventions, I explore the tension between identity, bodily integrity and matter.">Prin pictură și intervenții materiale explorez tensiunea dintre identitate, integritate corporală și materie.</p>
       <div class="links">
-        <a href="#galerie" class="link" data-en="Works">Lucrări</a>
         <a href="portofoliu/stefan-popescu-portofoliu-ro.pdf" class="link" data-pdf target="_blank" rel="noopener" data-en="Portfolio (PDF)">Portofoliu (PDF)</a>
       </div>
     </div>
-    <figure class="hero-fig"><button type="button" class="hero-art" onclick="openLb(0)"><img src="img/work-hungup-hero.webp" srcset="img/work-hungup-full-thumb.webp 713w, img/work-hungup-hero.webp 950w" sizes="(max-width:860px) calc(100vw - 56px), calc((100vh - 190px) * .594)" fetchpriority="high" width="950" height="1600" alt="Hung Up, autoportret" data-en-alt="Hung Up, self-portrait"></button><figcaption class="cap"><i>Hung Up</i>, 2026</figcaption></figure>
   </div>
 </div>
 
 <!-- GALLERY -->
 <section id="galerie">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 data-en="Works">Lucrări</h2>
-    </div>
+    <h2 class="sr" data-en="Works">Lucrări</h2>
 
     <div id="galleries"></div>
   </div>
@@ -387,12 +377,8 @@
 <section id="despre">
   <div class="wrap">
     <div class="about">
-      <div class="about-img">
-        <img src="img/work-punctfix-full-thumb.webp" width="707" height="1200" fetchpriority="low" alt="Fixed Point, autoportret" data-en-alt="Fixed Point, self-portrait" loading="lazy">
-        <p class="cap"><i>Fixed Point</i>, 2026</p>
-      </div>
+      <h2 data-en="About the artist">Despre artist</h2>
       <div>
-        <h2 data-en="About the artist">Despre artist</h2>
         <p data-en="Ștefan Popescu is a self-taught painter with a professional background in engineering.">Ștefan Popescu este pictor autodidact, cu pregătire profesională în inginerie.</p>
         <p data-en="His artistic practice investigates the human body as a vulnerable and unstable structure. Anatomy becomes the ground for transformations that alter the relationship between form, identity and matter.">Practica sa artistică investighează corpul uman ca structură vulnerabilă și instabilă. Anatomia devine terenul unor transformări care modifică raportul dintre formă, identitate și materie.</p>
         <p data-en="Through figurative painting and mixed media, the artist explores deformation, fragmentation and bodily discontinuity, pursuing the tension between the recognisable and the impossible.">Prin pictură figurativă și tehnică mixtă, artistul explorează deformarea, fragmentarea și discontinuitatea corporală, urmărind tensiunea dintre recognoscibil și imposibil.</p>
@@ -550,7 +536,7 @@ function renderGalleries(){
       el.className='work'+(w.wide?' wide':'');
       el.href='#'+w.slug; el.dataset.i=i;
       el.innerHTML=`
-        <div class="work-img"><img alt="${tr(w,'title')}" width="${w.wide?1600:1100}" height="${w.wide?1158:1600}" loading="lazy" fetchpriority="low" src="${w.thumb}"></div>
+        <div class="work-img"><img alt="${tr(w,'title')}" width="${w.wide?1600:1100}" height="${w.wide?1158:1600}" ${i<2?'':'loading="lazy" '}src="${w.thumb}"></div>
         <div class="work-cap">
           <h3><i>${tr(w,'title')}</i>, ${w.year}</h3><div class="meta">${metaText(w)}</div>
         </div>`;
